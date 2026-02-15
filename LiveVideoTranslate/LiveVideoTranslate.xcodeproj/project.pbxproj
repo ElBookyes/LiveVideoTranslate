@@ -45,6 +45,11 @@
 			path = LiveVideoTranslateUITests;
 			sourceTree = "<group>";
 		};
+		068A8E512F41F740004E9646 /* Frameworks */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -78,6 +83,7 @@
 				06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */,
 				06686DBA2F41DE6500B7FC63 /* LiveVideoTranslateTests */,
 				06686DC42F41DE6500B7FC63 /* LiveVideoTranslateUITests */,
+				068A8E512F41F740004E9646 /* Frameworks */,
 				06686DAB2F41DE6200B7FC63 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -109,6 +115,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */,
+				068A8E512F41F740004E9646 /* Frameworks */,
 			);
 			name = LiveVideoTranslate;
 			packageProductDependencies = (
