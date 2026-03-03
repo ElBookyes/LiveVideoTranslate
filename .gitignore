@@ -75,3 +75,6 @@ fastlane/test_output
 
 # Xcode workspace settings
 *.xcworkspace/xcuserdata/
+
+# DS Store
+.DS_Store
