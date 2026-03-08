@@ -23,11 +23,37 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		0639D7B92F5DAFF50051C5F6 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveVideoTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		0639D7BA2F5DAFF50051C5F6 /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			attributesByRelativePath = {
+				whisper.xcframework = (CodeSignOnCopy, RemoveHeadersOnCopy, );
+			};
+			buildPhase = 0639D7B92F5DAFF50051C5F6 /* Embed Frameworks */;
+			membershipExceptions = (
+				whisper.xcframework,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */ = {
@@ -47,6 +73,9 @@
 		};
 		068A8E512F41F740004E9646 /* Frameworks */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0639D7BA2F5DAFF50051C5F6 /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */,
+			);
 			path = Frameworks;
 			sourceTree = "<group>";
 		};
@@ -108,6 +137,7 @@
 				06686DA62F41DE6200B7FC63 /* Sources */,
 				06686DA72F41DE6200B7FC63 /* Frameworks */,
 				06686DA82F41DE6200B7FC63 /* Resources */,
+				0639D7B92F5DAFF50051C5F6 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
