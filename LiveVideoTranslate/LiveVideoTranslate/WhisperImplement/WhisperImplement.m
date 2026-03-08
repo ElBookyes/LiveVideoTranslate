@@ -41,6 +41,8 @@ void AudioInputCallback(void * inUserData,
 
 @implementation WhisperImplement {
     StateInp _stateInp;
+    const char * _vadModelPath;
+    NSString * _vadPathString;
 }
 
 - (instancetype)init {
@@ -72,6 +74,16 @@ void AudioInputCallback(void * inUserData,
 #endif
     _stateInp.ctx = whisper_init_from_file_with_params([modelPath UTF8String], cparams);
     if (!_stateInp.ctx) NSLog(@"Failed to load model");
+    
+    // Load VAD model path - whisper.cpp uses it via whisper_full_params
+    NSString *vadPath = [[NSBundle mainBundle] pathForResource:@"ggml-silero-v6.2.0" ofType:@"bin"];
+    if (!vadPath || ![[NSFileManager defaultManager] fileExistsAtPath:vadPath]) {
+        NSLog(@"VAD model not found - transcription will work without VAD");
+    } else {
+        NSLog(@"Loading VAD model from %@", vadPath);
+        _vadPathString = vadPath;
+        _vadModelPath = [_vadPathString UTF8String];
+    }
 }
 
 - (void)setupAudioSession {
@@ -149,6 +161,8 @@ void AudioInputCallback(void * inUserData,
         const int max_threads = MIN(8, (int)[[NSProcessInfo processInfo] processorCount]);
 
         params.print_realtime   = true;
+        params.vad              = true;
+        params.vad_model_path   = self->_vadModelPath;
         params.print_progress   = false;
         params.print_timestamps = true;
         params.print_special    = false;
