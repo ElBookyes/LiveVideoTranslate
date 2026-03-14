@@ -14,6 +14,7 @@
 #define NUM_BUFFERS         3
 #define NUM_BYTES_PER_BUFFER 16*1024
 #define MAX_AUDIO_SEC       30
+#define SLIDING_WINDOW_SEC  30
 #define SAMPLE_RATE         16000
 
 // Internal state struct — same as the original demo
@@ -152,6 +153,18 @@ void AudioInputCallback(void * inUserData,
     _stateInp.isTranscribing = true;
 
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        
+        // In realtime mode, only process last MAX_AUDIO_SEC of audio
+        int samplesToProcess = self->_stateInp.n_samples;
+        int offset = 0;
+        if (self->_stateInp.isRealtime) {
+            int maxSamples = MAX_AUDIO_SEC * SAMPLE_RATE;
+            if (samplesToProcess > maxSamples) {
+                offset = samplesToProcess - maxSamples;
+                samplesToProcess = maxSamples;
+            }
+        }
+        
         // Convert I16 → F32
         for (int i = 0; i < self->_stateInp.n_samples; i++) {
             self->_stateInp.audioBufferF32[i] = (float)self->_stateInp.audioBufferI16[i] / 32768.0f;
@@ -173,8 +186,9 @@ void AudioInputCallback(void * inUserData,
         params.no_context       = true;
         params.single_segment   = self->_stateInp.isRealtime;
         params.no_timestamps    = self->_stateInp.isRealtime;
+        params.tdrz_enable      = true;
 
-        if (whisper_full(self->_stateInp.ctx, params, self->_stateInp.audioBufferF32, self->_stateInp.n_samples) != 0) {
+        if (whisper_full(self->_stateInp.ctx, params, self->_stateInp.audioBufferF32, samplesToProcess) != 0) {
             NSLog(@"Failed to run the model");
             dispatch_async(dispatch_get_main_queue(), ^{
                 if (self.onTranscription) self.onTranscription(@"Failed to run the model");
@@ -230,13 +244,23 @@ void AudioInputCallback(void * inUserData,
     const int n = inBuffer->mAudioDataByteSize / 2;
     NSLog(@"Captured %d new samples", n);
 
-    if (stateInp->n_samples + n > MAX_AUDIO_SEC * SAMPLE_RATE) {
-        NSLog(@"Too much audio data, ignoring");
-        dispatch_async(dispatch_get_main_queue(), ^{
-            WhisperImplement *bridge = (__bridge WhisperImplement *)(stateInp->bridge);
-            [bridge stopCapturing];
-        });
-        return;
+//    if (stateInp->n_samples + n > MAX_AUDIO_SEC * SAMPLE_RATE) {
+//        NSLog(@"Too much audio data, ignoring");
+//        dispatch_async(dispatch_get_main_queue(), ^{
+//            WhisperImplement *bridge = (__bridge WhisperImplement *)(stateInp->bridge);
+//            [bridge stopCapturing];
+//        });
+//        return;
+//    }
+    
+    if (stateInp->n_samples + n > SLIDING_WINDOW_SEC * SAMPLE_RATE) {
+        // Shift the buffer left — drop the oldest audio, keep the newest
+        int overflow = (stateInp->n_samples + n) - (SLIDING_WINDOW_SEC * SAMPLE_RATE);
+        memmove(stateInp->audioBufferI16,
+                stateInp->audioBufferI16 + overflow,
+                (stateInp->n_samples - overflow) * sizeof(int16_t));
+        stateInp->n_samples -= overflow;
+        NSLog(@"Sliding window: dropped %d old samples", overflow);
     }
 
     for (int i = 0; i < n; i++) {
