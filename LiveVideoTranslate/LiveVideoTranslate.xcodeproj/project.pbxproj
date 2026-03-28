@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		06DED5FC2F78073300A85396 /* BroadcastExtensionSetupUI.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 06DED5F22F78073200A85396 /* BroadcastExtensionSetupUI.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		06DED5FF2F78073300A85396 /* BroadcastExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 06DED5E72F78073200A85396 /* BroadcastExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		06686DB82F41DE6500B7FC63 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,6 +26,20 @@
 			remoteGlobalIDString = 06686DA92F41DE6200B7FC63;
 			remoteInfo = LiveVideoTranslate;
 		};
+		06DED5FA2F78073300A85396 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 06686DA22F41DE6200B7FC63 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 06DED5F12F78073200A85396;
+			remoteInfo = BroadcastExtensionSetupUI;
+		};
+		06DED5FD2F78073300A85396 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 06686DA22F41DE6200B7FC63 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 06DED5E62F78073200A85396;
+			remoteInfo = BroadcastExtension;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -34,13 +53,67 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		06DED6092F78073300A85396 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				06DED5FF2F78073300A85396 /* BroadcastExtension.appex in Embed Foundation Extensions */,
+				06DED5FC2F78073300A85396 /* BroadcastExtensionSetupUI.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveVideoTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		06DED5E72F78073200A85396 /* BroadcastExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BroadcastExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		06DED5F22F78073200A85396 /* BroadcastExtensionSetupUI.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BroadcastExtensionSetupUI.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		06DED6002F78073300A85396 /* Exceptions for "BroadcastExtension" folder in "BroadcastExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 06DED5E62F78073200A85396 /* BroadcastExtension */;
+		};
+		06DED6042F78073300A85396 /* Exceptions for "BroadcastExtensionSetupUI" folder in "BroadcastExtensionSetupUI" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 06DED5F12F78073200A85396 /* BroadcastExtensionSetupUI */;
+		};
+		06DED6082F78073300A85396 /* Exceptions for "Frameworks" folder in "LiveVideoTranslate" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				System/Library/Frameworks/ReplayKit.framework,
+				System/Library/Frameworks/UIKit.framework,
+			);
+			target = 06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */;
+		};
+		06DED60A2F78073300A85396 /* Exceptions for "Frameworks" folder in "BroadcastExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				System/Library/Frameworks/ReplayKit.framework,
+			);
+			target = 06DED5E62F78073200A85396 /* BroadcastExtension */;
+		};
+		06DED60B2F78073300A85396 /* Exceptions for "Frameworks" folder in "BroadcastExtensionSetupUI" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				System/Library/Frameworks/ReplayKit.framework,
+				System/Library/Frameworks/UIKit.framework,
+			);
+			target = 06DED5F12F78073200A85396 /* BroadcastExtensionSetupUI */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
 		0602FF862F5DBA71007619DA /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */ = {
@@ -74,9 +147,28 @@
 		068A8E512F41F740004E9646 /* Frameworks */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
+				06DED6082F78073300A85396 /* Exceptions for "Frameworks" folder in "LiveVideoTranslate" target */,
 				0602FF862F5DBA71007619DA /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */,
+				06DED60A2F78073300A85396 /* Exceptions for "Frameworks" folder in "BroadcastExtension" target */,
+				06DED60B2F78073300A85396 /* Exceptions for "Frameworks" folder in "BroadcastExtensionSetupUI" target */,
 			);
 			path = Frameworks;
+			sourceTree = "<group>";
+		};
+		06DED5EA2F78073200A85396 /* BroadcastExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				06DED6002F78073300A85396 /* Exceptions for "BroadcastExtension" folder in "BroadcastExtension" target */,
+			);
+			path = BroadcastExtension;
+			sourceTree = "<group>";
+		};
+		06DED5F62F78073200A85396 /* BroadcastExtensionSetupUI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				06DED6042F78073300A85396 /* Exceptions for "BroadcastExtensionSetupUI" folder in "BroadcastExtensionSetupUI" target */,
+			);
+			path = BroadcastExtensionSetupUI;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -103,6 +195,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		06DED5E42F78073200A85396 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		06DED5EF2F78073200A85396 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -112,6 +218,8 @@
 				06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */,
 				06686DBA2F41DE6500B7FC63 /* LiveVideoTranslateTests */,
 				06686DC42F41DE6500B7FC63 /* LiveVideoTranslateUITests */,
+				06DED5EA2F78073200A85396 /* BroadcastExtension */,
+				06DED5F62F78073200A85396 /* BroadcastExtensionSetupUI */,
 				068A8E512F41F740004E9646 /* Frameworks */,
 				06686DAB2F41DE6200B7FC63 /* Products */,
 			);
@@ -123,6 +231,8 @@
 				06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */,
 				06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */,
 				06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */,
+				06DED5E72F78073200A85396 /* BroadcastExtension.appex */,
+				06DED5F22F78073200A85396 /* BroadcastExtensionSetupUI.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -138,10 +248,13 @@
 				06686DA72F41DE6200B7FC63 /* Frameworks */,
 				06686DA82F41DE6200B7FC63 /* Resources */,
 				0602FF852F5DBA71007619DA /* Embed Frameworks */,
+				06DED6092F78073300A85396 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				06DED5FB2F78073300A85396 /* PBXTargetDependency */,
+				06DED5FE2F78073300A85396 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */,
@@ -200,6 +313,50 @@
 			productReference = 06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		06DED5E62F78073200A85396 /* BroadcastExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 06DED6012F78073300A85396 /* Build configuration list for PBXNativeTarget "BroadcastExtension" */;
+			buildPhases = (
+				06DED5E32F78073200A85396 /* Sources */,
+				06DED5E42F78073200A85396 /* Frameworks */,
+				06DED5E52F78073200A85396 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				06DED5EA2F78073200A85396 /* BroadcastExtension */,
+			);
+			name = BroadcastExtension;
+			packageProductDependencies = (
+			);
+			productName = BroadcastExtension;
+			productReference = 06DED5E72F78073200A85396 /* BroadcastExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		06DED5F12F78073200A85396 /* BroadcastExtensionSetupUI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 06DED6052F78073300A85396 /* Build configuration list for PBXNativeTarget "BroadcastExtensionSetupUI" */;
+			buildPhases = (
+				06DED5EE2F78073200A85396 /* Sources */,
+				06DED5EF2F78073200A85396 /* Frameworks */,
+				06DED5F02F78073200A85396 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				06DED5F62F78073200A85396 /* BroadcastExtensionSetupUI */,
+			);
+			name = BroadcastExtensionSetupUI;
+			packageProductDependencies = (
+			);
+			productName = BroadcastExtensionSetupUI;
+			productReference = 06DED5F22F78073200A85396 /* BroadcastExtensionSetupUI.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -222,6 +379,12 @@
 						CreatedOnToolsVersion = 26.1.1;
 						TestTargetID = 06686DA92F41DE6200B7FC63;
 					};
+					06DED5E62F78073200A85396 = {
+						CreatedOnToolsVersion = 26.1;
+					};
+					06DED5F12F78073200A85396 = {
+						CreatedOnToolsVersion = 26.1;
+					};
 				};
 			};
 			buildConfigurationList = 06686DA52F41DE6200B7FC63 /* Build configuration list for PBXProject "LiveVideoTranslate" */;
@@ -241,6 +404,8 @@
 				06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */,
 				06686DB62F41DE6500B7FC63 /* LiveVideoTranslateTests */,
 				06686DC02F41DE6500B7FC63 /* LiveVideoTranslateUITests */,
+				06DED5E62F78073200A85396 /* BroadcastExtension */,
+				06DED5F12F78073200A85396 /* BroadcastExtensionSetupUI */,
 			);
 		};
 /* End PBXProject section */
@@ -261,6 +426,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		06686DBF2F41DE6500B7FC63 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		06DED5E52F78073200A85396 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		06DED5F02F78073200A85396 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -291,6 +470,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		06DED5E32F78073200A85396 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		06DED5EE2F78073200A85396 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -303,6 +496,16 @@
 			isa = PBXTargetDependency;
 			target = 06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */;
 			targetProxy = 06686DC22F41DE6500B7FC63 /* PBXContainerItemProxy */;
+		};
+		06DED5FB2F78073300A85396 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 06DED5F12F78073200A85396 /* BroadcastExtensionSetupUI */;
+			targetProxy = 06DED5FA2F78073300A85396 /* PBXContainerItemProxy */;
+		};
+		06DED5FE2F78073300A85396 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 06DED5E62F78073200A85396 /* BroadcastExtension */;
+			targetProxy = 06DED5FD2F78073300A85396 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -591,6 +794,118 @@
 			};
 			name = Release;
 		};
+		06DED6022F78073300A85396 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V4B478WJZT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BroadcastExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BroadcastExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LVT.LiveVideoTranslate.BroadcastExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		06DED6032F78073300A85396 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V4B478WJZT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BroadcastExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BroadcastExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LVT.LiveVideoTranslate.BroadcastExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		06DED6062F78073300A85396 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V4B478WJZT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BroadcastExtensionSetupUI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BroadcastExtensionSetupUI;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LVT.LiveVideoTranslate.BroadcastExtensionSetupUI;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		06DED6072F78073300A85396 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V4B478WJZT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BroadcastExtensionSetupUI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BroadcastExtensionSetupUI;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LVT.LiveVideoTranslate.BroadcastExtensionSetupUI;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -626,6 +941,24 @@
 			buildConfigurations = (
 				06686DD22F41DE6500B7FC63 /* Debug */,
 				06686DD32F41DE6500B7FC63 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		06DED6012F78073300A85396 /* Build configuration list for PBXNativeTarget "BroadcastExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06DED6022F78073300A85396 /* Debug */,
+				06DED6032F78073300A85396 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		06DED6052F78073300A85396 /* Build configuration list for PBXNativeTarget "BroadcastExtensionSetupUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06DED6062F78073300A85396 /* Debug */,
+				06DED6072F78073300A85396 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
