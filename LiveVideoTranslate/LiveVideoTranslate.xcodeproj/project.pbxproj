@@ -73,20 +73,6 @@
 			);
 			target = 062A6C1E2F81953600124E6A /* audioFlow */;
 		};
-		062A6C2E2F81953700124E6A /* Exceptions for "Frameworks" folder in "LiveVideoTranslate" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				System/Library/Frameworks/ReplayKit.framework,
-			);
-			target = 06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */;
-		};
-		062A6C2F2F81953700124E6A /* Exceptions for "Frameworks" folder in "audioFlow" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				System/Library/Frameworks/ReplayKit.framework,
-			);
-			target = 062A6C1E2F81953600124E6A /* audioFlow */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
@@ -129,9 +115,7 @@
 		068A8E512F41F740004E9646 /* Frameworks */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				062A6C2E2F81953700124E6A /* Exceptions for "Frameworks" folder in "LiveVideoTranslate" target */,
 				0602FF862F5DBA71007619DA /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */,
-				062A6C2F2F81953700124E6A /* Exceptions for "Frameworks" folder in "audioFlow" target */,
 			);
 			path = Frameworks;
 			sourceTree = "<group>";
@@ -617,6 +601,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Video Translate";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access may be used during recording";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is needed to transcribe speech";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -658,6 +644,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Video Translate";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access may be used during recording";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is needed to transcribe speech";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
