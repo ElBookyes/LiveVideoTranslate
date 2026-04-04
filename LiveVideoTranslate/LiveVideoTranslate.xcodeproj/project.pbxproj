@@ -6,7 +6,18 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		062A6C282F81953700124E6A /* audioFlow.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 062A6C1F2F81953600124E6A /* audioFlow.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
+		062A6C262F81953700124E6A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 06686DA22F41DE6200B7FC63 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 062A6C1E2F81953600124E6A;
+			remoteInfo = audioFlow;
+		};
 		06686DB82F41DE6500B7FC63 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 06686DA22F41DE6200B7FC63 /* Project object */;
@@ -34,13 +45,49 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		062A6C292F81953700124E6A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				062A6C282F81953700124E6A /* audioFlow.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		062A6C1F2F81953600124E6A /* audioFlow.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = audioFlow.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveVideoTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		062A6C2C2F81953700124E6A /* Exceptions for "audioFlow" folder in "audioFlow" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 062A6C1E2F81953600124E6A /* audioFlow */;
+		};
+		062A6C2E2F81953700124E6A /* Exceptions for "Frameworks" folder in "LiveVideoTranslate" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				System/Library/Frameworks/ReplayKit.framework,
+			);
+			target = 06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */;
+		};
+		062A6C2F2F81953700124E6A /* Exceptions for "Frameworks" folder in "audioFlow" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				System/Library/Frameworks/ReplayKit.framework,
+			);
+			target = 062A6C1E2F81953600124E6A /* audioFlow */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
 		0602FF862F5DBA71007619DA /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */ = {
@@ -56,6 +103,14 @@
 /* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		062A6C222F81953700124E6A /* audioFlow */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				062A6C2C2F81953700124E6A /* Exceptions for "audioFlow" folder in "audioFlow" target */,
+			);
+			path = audioFlow;
+			sourceTree = "<group>";
+		};
 		06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = LiveVideoTranslate;
@@ -74,7 +129,9 @@
 		068A8E512F41F740004E9646 /* Frameworks */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
+				062A6C2E2F81953700124E6A /* Exceptions for "Frameworks" folder in "LiveVideoTranslate" target */,
 				0602FF862F5DBA71007619DA /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */,
+				062A6C2F2F81953700124E6A /* Exceptions for "Frameworks" folder in "audioFlow" target */,
 			);
 			path = Frameworks;
 			sourceTree = "<group>";
@@ -82,6 +139,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		062A6C1C2F81953600124E6A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		06686DA72F41DE6200B7FC63 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -112,6 +176,7 @@
 				06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */,
 				06686DBA2F41DE6500B7FC63 /* LiveVideoTranslateTests */,
 				06686DC42F41DE6500B7FC63 /* LiveVideoTranslateUITests */,
+				062A6C222F81953700124E6A /* audioFlow */,
 				068A8E512F41F740004E9646 /* Frameworks */,
 				06686DAB2F41DE6200B7FC63 /* Products */,
 			);
@@ -123,6 +188,7 @@
 				06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */,
 				06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */,
 				06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */,
+				062A6C1F2F81953600124E6A /* audioFlow.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -130,6 +196,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		062A6C1E2F81953600124E6A /* audioFlow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 062A6C2D2F81953700124E6A /* Build configuration list for PBXNativeTarget "audioFlow" */;
+			buildPhases = (
+				062A6C1B2F81953600124E6A /* Sources */,
+				062A6C1C2F81953600124E6A /* Frameworks */,
+				062A6C1D2F81953600124E6A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				062A6C222F81953700124E6A /* audioFlow */,
+			);
+			name = audioFlow;
+			packageProductDependencies = (
+			);
+			productName = audioFlow;
+			productReference = 062A6C1F2F81953600124E6A /* audioFlow.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 06686DCB2F41DE6500B7FC63 /* Build configuration list for PBXNativeTarget "LiveVideoTranslate" */;
@@ -138,10 +226,12 @@
 				06686DA72F41DE6200B7FC63 /* Frameworks */,
 				06686DA82F41DE6200B7FC63 /* Resources */,
 				0602FF852F5DBA71007619DA /* Embed Frameworks */,
+				062A6C292F81953700124E6A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				062A6C272F81953700124E6A /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */,
@@ -210,6 +300,9 @@
 				LastSwiftUpdateCheck = 2610;
 				LastUpgradeCheck = 2610;
 				TargetAttributes = {
+					062A6C1E2F81953600124E6A = {
+						CreatedOnToolsVersion = 26.1;
+					};
 					06686DA92F41DE6200B7FC63 = {
 						CreatedOnToolsVersion = 26.1.1;
 						LastSwiftMigration = 2610;
@@ -241,11 +334,19 @@
 				06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */,
 				06686DB62F41DE6500B7FC63 /* LiveVideoTranslateTests */,
 				06686DC02F41DE6500B7FC63 /* LiveVideoTranslateUITests */,
+				062A6C1E2F81953600124E6A /* audioFlow */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		062A6C1D2F81953600124E6A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		06686DA82F41DE6200B7FC63 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -270,6 +371,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		062A6C1B2F81953600124E6A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		06686DA62F41DE6200B7FC63 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -294,6 +402,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		062A6C272F81953700124E6A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 062A6C1E2F81953600124E6A /* audioFlow */;
+			targetProxy = 062A6C262F81953700124E6A /* PBXContainerItemProxy */;
+		};
 		06686DB92F41DE6500B7FC63 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */;
@@ -307,6 +420,72 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		062A6C2A2F81953700124E6A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V4B478WJZT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = audioFlow/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = audioFlow;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LVT.LiveVideoTranslate.audioFlow;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		062A6C2B2F81953700124E6A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V4B478WJZT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = audioFlow/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = audioFlow;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = LVT.LiveVideoTranslate.audioFlow;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		06686DC92F41DE6500B7FC63 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -594,6 +773,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		062A6C2D2F81953700124E6A /* Build configuration list for PBXNativeTarget "audioFlow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				062A6C2A2F81953700124E6A /* Debug */,
+				062A6C2B2F81953700124E6A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		06686DA52F41DE6200B7FC63 /* Build configuration list for PBXProject "LiveVideoTranslate" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
