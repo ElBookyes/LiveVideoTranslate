@@ -186,6 +186,7 @@ void AudioInputCallback(void * inUserData,
         params.no_context       = true;
         params.single_segment   = self->_stateInp.isRealtime;
         params.no_timestamps    = self->_stateInp.isRealtime;
+        params.tdrz_enable      = false;
 
         if (whisper_full(self->_stateInp.ctx, params, self->_stateInp.audioBufferF32, samplesToProcess) != 0) {
             NSLog(@"Failed to run the model");
