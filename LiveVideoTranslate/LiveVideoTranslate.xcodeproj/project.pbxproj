@@ -76,8 +76,8 @@
 		06C63CBF2F825D7C00CE2446 /* Exceptions for "LiveVideoTranslate" folder in "audioFlow" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Globals/Constants.swift,
-				SharedData.swift,
+				Globals/GlobalConstants.swift,
+				SharedData/SharedData.swift,
 			);
 			target = 062A6C1E2F81953600124E6A /* audioFlow */;
 		};
