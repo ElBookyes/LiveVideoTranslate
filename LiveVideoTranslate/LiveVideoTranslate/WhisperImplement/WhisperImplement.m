@@ -89,7 +89,9 @@ void AudioInputCallback(void * inUserData,
 
 - (void)setupAudioSession {
     NSError *error = nil;
-    [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryRecord error:&error];
+    [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayAndRecord
+                                     withOptions:AVAudioSessionCategoryOptionDefaultToSpeaker
+                                           error:&error];
     [[AVAudioSession sharedInstance] setActive:YES error:&error];
 }
 
@@ -186,6 +188,7 @@ void AudioInputCallback(void * inUserData,
         params.no_context       = true;
         params.single_segment   = self->_stateInp.isRealtime;
         params.no_timestamps    = self->_stateInp.isRealtime;
+        params.tdrz_enable      = false;
 
         if (whisper_full(self->_stateInp.ctx, params, self->_stateInp.audioBufferF32, samplesToProcess) != 0) {
             NSLog(@"Failed to run the model");
@@ -203,11 +206,42 @@ void AudioInputCallback(void * inUserData,
             [result appendString:[NSString stringWithUTF8String:text]];
         }
 
+        NSString *trimmed = [result stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+
         dispatch_async(dispatch_get_main_queue(), ^{
-            if (self.onTranscription) self.onTranscription(result);
+            if (self.onTranscription && trimmed.length > 0) self.onTranscription(result);
             self->_stateInp.isTranscribing = false;
         });
     });
+}
+
+// MARK: - Broadcast Audio Feed
+
+- (void)resetBuffer {
+    _stateInp.n_samples = 0;
+    _stateInp.isTranscribing = false;
+    NSLog(@"Audio buffer reset");
+}
+
+- (void)feedPCMData:(NSData *)data {
+    if (data.length == 0) return;
+    
+    int sampleCount = (int)(data.length / sizeof(int16_t));
+    const int16_t *samples = (const int16_t *)data.bytes;
+    
+    if (_stateInp.n_samples + sampleCount > SLIDING_WINDOW_SEC * SAMPLE_RATE) {
+        int overflow = (_stateInp.n_samples + sampleCount) - (SLIDING_WINDOW_SEC * SAMPLE_RATE);
+        memmove(_stateInp.audioBufferI16,
+                _stateInp.audioBufferI16 + overflow,
+                (_stateInp.n_samples - overflow) * sizeof(int16_t));
+        _stateInp.n_samples -= overflow;
+    }
+    
+    memcpy(_stateInp.audioBufferI16 + _stateInp.n_samples, samples, sampleCount * sizeof(int16_t));
+    _stateInp.n_samples += sampleCount;
+    
+    NSLog(@"Fed %d broadcast samples (total buffer: %d, isTranscribing: %d)",
+          sampleCount, _stateInp.n_samples, _stateInp.isTranscribing);
 }
 
 - (void)setIsRealtime:(BOOL)isRealtime {

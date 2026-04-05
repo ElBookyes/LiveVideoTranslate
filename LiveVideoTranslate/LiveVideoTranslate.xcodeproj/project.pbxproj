@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		062A6C282F81953700124E6A /* audioFlow.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 062A6C1F2F81953600124E6A /* audioFlow.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,17 +74,11 @@
 			);
 			target = 062A6C1E2F81953600124E6A /* audioFlow */;
 		};
-		062A6C2E2F81953700124E6A /* Exceptions for "Frameworks" folder in "LiveVideoTranslate" target */ = {
+		06C63CBF2F825D7C00CE2446 /* Exceptions for "LiveVideoTranslate" folder in "audioFlow" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				System/Library/Frameworks/ReplayKit.framework,
-			);
-			target = 06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */;
-		};
-		062A6C2F2F81953700124E6A /* Exceptions for "Frameworks" folder in "audioFlow" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				System/Library/Frameworks/ReplayKit.framework,
+				Globals/GlobalConstants.swift,
+				SharedData/SharedData.swift,
 			);
 			target = 062A6C1E2F81953600124E6A /* audioFlow */;
 		};
@@ -113,6 +108,9 @@
 		};
 		06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				06C63CBF2F825D7C00CE2446 /* Exceptions for "LiveVideoTranslate" folder in "audioFlow" target */,
+			);
 			path = LiveVideoTranslate;
 			sourceTree = "<group>";
 		};
@@ -129,9 +127,7 @@
 		068A8E512F41F740004E9646 /* Frameworks */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				062A6C2E2F81953700124E6A /* Exceptions for "Frameworks" folder in "LiveVideoTranslate" target */,
 				0602FF862F5DBA71007619DA /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */,
-				062A6C2F2F81953700124E6A /* Exceptions for "Frameworks" folder in "audioFlow" target */,
 			);
 			path = Frameworks;
 			sourceTree = "<group>";
@@ -150,6 +146,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -239,6 +236,7 @@
 			);
 			name = LiveVideoTranslate;
 			packageProductDependencies = (
+				06C63CF32F8270C800CE2446 /* YouTubePlayerKit */,
 			);
 			productName = LiveVideoTranslate;
 			productReference = 06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */;
@@ -326,6 +324,9 @@
 			);
 			mainGroup = 06686DA12F41DE6200B7FC63;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				06C63CF22F8270C800CE2446 /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 06686DAB2F41DE6200B7FC63 /* Products */;
 			projectDirPath = "";
@@ -423,6 +424,7 @@
 		062A6C2A2F81953700124E6A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = audioFlow/audioFlow.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = V4B478WJZT;
@@ -456,6 +458,7 @@
 		062A6C2B2F81953700124E6A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = audioFlow/audioFlow.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = V4B478WJZT;
@@ -611,12 +614,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = LiveVideoTranslate/LiveVideoTranslate.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = V4B478WJZT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Video Translate";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access may be used during recording";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is needed to transcribe speech";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -652,12 +658,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = LiveVideoTranslate/LiveVideoTranslate.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = V4B478WJZT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Video Translate";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access may be used during recording";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is needed to transcribe speech";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -819,6 +828,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		06C63CF22F8270C800CE2446 /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SvenTiigi/YouTubePlayerKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.5;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		06C63CF32F8270C800CE2446 /* YouTubePlayerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 06C63CF22F8270C800CE2446 /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */;
+			productName = YouTubePlayerKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 06686DA22F41DE6200B7FC63 /* Project object */;
 }

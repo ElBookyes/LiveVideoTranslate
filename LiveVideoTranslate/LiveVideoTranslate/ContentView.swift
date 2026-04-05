@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 import ReplayKit
 import Combine
+import YouTubePlayerKit
 
 struct ContentView: View {
     @StateObject private var vm = WhisperViewModel()
@@ -36,6 +37,11 @@ struct ContentView: View {
 //            .buttonStyle(.borderedProminent)
 //            .tint(recorder.isRecording ? .red : .blue)
             
+            YouTubePlayerView(
+                "https://www.youtube.com/watch?v=aV4j5pXLP-I"
+            )
+            .frame(height: 220)
+            
             BroadcastPickerView()
                 .frame(width: 60, height: 60)
 
@@ -58,6 +64,12 @@ struct ContentView: View {
                 .buttonStyle(.borderedProminent)
                 .tint(vm.isRealtime ? .green : .gray)
             }
+            
+            Button(vm.isBroadcastTranscribing ? "Stop Broadcast Transcription" : "Broadcast Transcribe") {
+                vm.toggleBroadcastTranscription()
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(vm.isBroadcastTranscribing ? .red : .orange)
             .padding(.bottom)
         }
         .padding()
