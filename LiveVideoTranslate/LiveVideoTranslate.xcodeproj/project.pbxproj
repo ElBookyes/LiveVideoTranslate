@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		062A6C282F81953700124E6A /* audioFlow.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 062A6C1F2F81953600124E6A /* audioFlow.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -145,6 +146,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -234,6 +236,7 @@
 			);
 			name = LiveVideoTranslate;
 			packageProductDependencies = (
+				06C63CF32F8270C800CE2446 /* YouTubePlayerKit */,
 			);
 			productName = LiveVideoTranslate;
 			productReference = 06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */;
@@ -321,6 +324,9 @@
 			);
 			mainGroup = 06686DA12F41DE6200B7FC63;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				06C63CF22F8270C800CE2446 /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 06686DAB2F41DE6200B7FC63 /* Products */;
 			projectDirPath = "";
@@ -822,6 +828,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		06C63CF22F8270C800CE2446 /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SvenTiigi/YouTubePlayerKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.5;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		06C63CF32F8270C800CE2446 /* YouTubePlayerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 06C63CF22F8270C800CE2446 /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */;
+			productName = YouTubePlayerKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 06686DA22F41DE6200B7FC63 /* Project object */;
 }

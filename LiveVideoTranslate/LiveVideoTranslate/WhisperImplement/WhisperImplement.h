@@ -20,5 +20,7 @@ typedef void(^StatusCallback)(BOOL isCapturing);
 - (void)startCapturing;
 - (void)stopCapturing;
 - (void)transcribe;
+- (void)feedPCMData:(NSData * _Nonnull)data;
+- (void)resetBuffer;
 
 @end

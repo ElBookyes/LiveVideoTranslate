@@ -13,6 +13,8 @@ class SharedData {
     enum Keys: String {
         case areProcessesCommunicating = "areProcessesCommunicating"
         case testNumber = "testNumber"
+        case isBroadcastActive = "isBroadcastActive"
+        case broadcastAudioWriteOffset = "broadcastAudioWriteOffset"
         
         var key: String {
             switch self {
@@ -35,5 +37,30 @@ class SharedData {
         } set {
             defaultsGroup?.set(newValue, forKey: Keys.testNumber.key)
         }
+    }
+    
+    static var isBroadcastActive: Bool {
+        get {
+            defaultsGroup?.bool(forKey: Keys.isBroadcastActive.key) ?? false
+        } set {
+            defaultsGroup?.set(newValue, forKey: Keys.isBroadcastActive.key)
+            defaultsGroup?.synchronize()
+        }
+    }
+    
+    static var broadcastAudioWriteOffset: Int64 {
+        get {
+            Int64(defaultsGroup?.integer(forKey: Keys.broadcastAudioWriteOffset.key) ?? 0)
+        } set {
+            defaultsGroup?.set(Int(newValue), forKey: Keys.broadcastAudioWriteOffset.key)
+            defaultsGroup?.synchronize()
+        }
+    }
+    
+    static var sharedAudioFileURL: URL? {
+        guard let container = FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: Constants.appGroupId
+        ) else { return nil }
+        return container.appendingPathComponent("broadcast_audio.pcm")
     }
 }
