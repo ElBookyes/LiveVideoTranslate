@@ -82,6 +82,13 @@
 			);
 			target = 062A6C1E2F81953600124E6A /* audioFlow */;
 		};
+		06D0D6A02FC9AFF700804FBB /* Exceptions for "LiveVideoTranslate" folder in "LiveVideoTranslate" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
@@ -109,6 +116,7 @@
 		06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
+				06D0D6A02FC9AFF700804FBB /* Exceptions for "LiveVideoTranslate" folder in "LiveVideoTranslate" target */,
 				06C63CBF2F825D7C00CE2446 /* Exceptions for "LiveVideoTranslate" folder in "audioFlow" target */,
 			);
 			path = LiveVideoTranslate;
@@ -491,6 +499,8 @@
 		};
 		06686DC92F41DE6500B7FC63 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */;
+			baseConfigurationReferenceRelativePath = Config.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -554,6 +564,8 @@
 		};
 		06686DCA2F41DE6500B7FC63 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */;
+			baseConfigurationReferenceRelativePath = Config.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -620,6 +632,7 @@
 				DEVELOPMENT_TEAM = V4B478WJZT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LiveVideoTranslate/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Video Translate";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access may be used during recording";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is needed to transcribe speech";
@@ -664,6 +677,7 @@
 				DEVELOPMENT_TEAM = V4B478WJZT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LiveVideoTranslate/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Video Translate";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Camera access may be used during recording";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Microphone access is needed to transcribe speech";
