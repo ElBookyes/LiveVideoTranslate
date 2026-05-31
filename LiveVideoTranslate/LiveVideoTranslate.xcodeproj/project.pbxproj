@@ -51,6 +51,7 @@
 		06A6B4692FCC4F8D00D49DDC /* VideoPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4682FCC4F8D00D49DDC /* VideoPage.swift */; };
 		06A6B47C2FCC535E00D49DDC /* SearchVideosViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B47B2FCC535E00D49DDC /* SearchVideosViewModel.swift */; };
 		06A6B4802FCC53E700D49DDC /* RecentSearchesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B47F2FCC53E600D49DDC /* RecentSearchesStore.swift */; };
+		06C1EB2A2FCC67EA00057C92 /* SearchVideosScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C1EB292FCC67EA00057C92 /* SearchVideosScreen.swift */; };
 		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
@@ -154,6 +155,7 @@
 		06A6B4682FCC4F8D00D49DDC /* VideoPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPage.swift; sourceTree = "<group>"; };
 		06A6B47B2FCC535E00D49DDC /* SearchVideosViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchVideosViewModel.swift; sourceTree = "<group>"; };
 		06A6B47F2FCC53E600D49DDC /* RecentSearchesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentSearchesStore.swift; sourceTree = "<group>"; };
+		06C1EB292FCC67EA00057C92 /* SearchVideosScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchVideosScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -402,6 +404,7 @@
 			children = (
 				06A6B47B2FCC535E00D49DDC /* SearchVideosViewModel.swift */,
 				06A6B47F2FCC53E600D49DDC /* RecentSearchesStore.swift */,
+				06C1EB292FCC67EA00057C92 /* SearchVideosScreen.swift */,
 			);
 			path = SearchVideos;
 			sourceTree = "<group>";
@@ -615,6 +618,7 @@
 				06A6B4692FCC4F8D00D49DDC /* VideoPage.swift in Sources */,
 				06A6B4252FCC451300D49DDC /* View+Theme.swift in Sources */,
 				06A6B45F2FCC4E5000D49DDC /* BlurView.swift in Sources */,
+				06C1EB2A2FCC67EA00057C92 /* SearchVideosScreen.swift in Sources */,
 				06A6B44F2FCC4CC300D49DDC /* MonoEyebrow.swift in Sources */,
 				06A6B4532FCC4CE900D49DDC /* PulsingDot.swift in Sources */,
 				06A6B4512FCC4CD800D49DDC /* PillTabBar.swift in Sources */,
