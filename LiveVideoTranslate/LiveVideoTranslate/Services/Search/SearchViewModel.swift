@@ -15,7 +15,7 @@ final class SearchViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
 
-//    private let service = ! TODO: LATER
+    private let service = YouTubeSearchService()
     private var searchTask: Task<Void, Never>?
 
     // Minimum characters before we spend API quota.
