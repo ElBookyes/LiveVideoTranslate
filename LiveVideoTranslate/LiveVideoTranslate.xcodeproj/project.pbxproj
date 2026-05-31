@@ -49,6 +49,7 @@
 		06A6B4572FCC4D1900D49DDC /* SearchBarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4562FCC4D1900D49DDC /* SearchBarButton.swift */; };
 		06A6B4592FCC4D3100D49DDC /* TranscriptStreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4582FCC4D3100D49DDC /* TranscriptStreamView.swift */; };
 		06A6B45B2FCC4D4800D49DDC /* Waveform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B45A2FCC4D4800D49DDC /* Waveform.swift */; };
+		06A6B45F2FCC4E5000D49DDC /* BlurView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B45E2FCC4E5000D49DDC /* BlurView.swift */; };
 		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
@@ -150,6 +151,7 @@
 		06A6B4562FCC4D1900D49DDC /* SearchBarButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBarButton.swift; sourceTree = "<group>"; };
 		06A6B4582FCC4D3100D49DDC /* TranscriptStreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptStreamView.swift; sourceTree = "<group>"; };
 		06A6B45A2FCC4D4800D49DDC /* Waveform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Waveform.swift; sourceTree = "<group>"; };
+		06A6B45E2FCC4E5000D49DDC /* BlurView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlurView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -388,6 +390,7 @@
 				06A6B4562FCC4D1900D49DDC /* SearchBarButton.swift */,
 				06A6B4582FCC4D3100D49DDC /* TranscriptStreamView.swift */,
 				06A6B45A2FCC4D4800D49DDC /* Waveform.swift */,
+				06A6B45E2FCC4E5000D49DDC /* BlurView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -598,6 +601,7 @@
 				06A6B43E2FCC490900D49DDC /* YouTubeModels.swift in Sources */,
 				06A6B4382FCC47F900D49DDC /* SearchViewModel.swift in Sources */,
 				06A6B4252FCC451300D49DDC /* View+Theme.swift in Sources */,
+				06A6B45F2FCC4E5000D49DDC /* BlurView.swift in Sources */,
 				06A6B44F2FCC4CC300D49DDC /* MonoEyebrow.swift in Sources */,
 				06A6B4532FCC4CE900D49DDC /* PulsingDot.swift in Sources */,
 				06A6B4512FCC4CD800D49DDC /* PillTabBar.swift in Sources */,
