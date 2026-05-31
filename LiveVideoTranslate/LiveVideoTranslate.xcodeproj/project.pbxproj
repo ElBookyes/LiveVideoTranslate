@@ -51,6 +51,7 @@
 		06A6B4692FCC4F8D00D49DDC /* VideoPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4682FCC4F8D00D49DDC /* VideoPage.swift */; };
 		06A6B47C2FCC535E00D49DDC /* SearchVideosViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B47B2FCC535E00D49DDC /* SearchVideosViewModel.swift */; };
 		06A6B47E2FCC537F00D49DDC /* SearchVideosScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B47D2FCC537F00D49DDC /* SearchVideosScreen.swift */; };
+		06A6B4802FCC53E700D49DDC /* RecentSearchesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B47F2FCC53E600D49DDC /* RecentSearchesStore.swift */; };
 		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
@@ -154,6 +155,7 @@
 		06A6B4682FCC4F8D00D49DDC /* VideoPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPage.swift; sourceTree = "<group>"; };
 		06A6B47B2FCC535E00D49DDC /* SearchVideosViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchVideosViewModel.swift; sourceTree = "<group>"; };
 		06A6B47D2FCC537F00D49DDC /* SearchVideosScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchVideosScreen.swift; sourceTree = "<group>"; };
+		06A6B47F2FCC53E600D49DDC /* RecentSearchesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentSearchesStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -402,6 +404,7 @@
 			children = (
 				06A6B47B2FCC535E00D49DDC /* SearchVideosViewModel.swift */,
 				06A6B47D2FCC537F00D49DDC /* SearchVideosScreen.swift */,
+				06A6B47F2FCC53E600D49DDC /* RecentSearchesStore.swift */,
 			);
 			path = SearchVideos;
 			sourceTree = "<group>";
@@ -597,6 +600,7 @@
 				06A6B4402FCC494600D49DDC /* YouTubeSearchService.swift in Sources */,
 				06A6B3862FCC439300D49DDC /* GlobalConstants.swift in Sources */,
 				06A6B42C2FCC473F00D49DDC /* Language.swift in Sources */,
+				06A6B4802FCC53E700D49DDC /* RecentSearchesStore.swift in Sources */,
 				06A6B43A2FCC48B100D49DDC /* AppSecrets.swift in Sources */,
 				06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */,
 				06A6B4552FCC4D0200D49DDC /* ResultRow.swift in Sources */,
