@@ -27,6 +27,8 @@
 		06A6B3A72FCC43CA00D49DDC /* ggml-base.en.bin in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A42FCC43CA00D49DDC /* ggml-base.en.bin */; };
 		06A6B3A82FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A52FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc */; };
 		06A6B3A92FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */; };
+		06A6B4232FCC44E300D49DDC /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4222FCC44E300D49DDC /* Theme.swift */; };
+		06A6B4252FCC451300D49DDC /* View+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4242FCC451300D49DDC /* View+Theme.swift */; };
 		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
@@ -106,6 +108,8 @@
 		06A6B3A42FCC43CA00D49DDC /* ggml-base.en.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "ggml-base.en.bin"; sourceTree = "<group>"; };
 		06A6B3A52FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = "ggml-base.en-encoder.mlmodelc"; sourceTree = "<group>"; };
 		06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "ggml-silero-v6.2.0.bin"; sourceTree = "<group>"; };
+		06A6B4222FCC44E300D49DDC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		06A6B4242FCC451300D49DDC /* View+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Theme.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -202,6 +206,7 @@
 		06A6B3852FCC439300D49DDC /* LiveVideoTranslate */ = {
 			isa = PBXGroup;
 			children = (
+				06A6B3AA2FCC44B500D49DDC /* Theme */,
 				06A6B3A32FCC43A500D49DDC /* Models */,
 				06A6B3762FCC439300D49DDC /* Globals */,
 				06A6B3782FCC439300D49DDC /* SharedData */,
@@ -260,6 +265,15 @@
 				06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		06A6B3AA2FCC44B500D49DDC /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B4222FCC44E300D49DDC /* Theme.swift */,
+				06A6B4242FCC451300D49DDC /* View+Theme.swift */,
+			);
+			path = Theme;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -454,8 +468,10 @@
 				06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */,
 				06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */,
 				06A6B3892FCC439300D49DDC /* WhisperViewModel.swift in Sources */,
+				06A6B4252FCC451300D49DDC /* View+Theme.swift in Sources */,
 				06A6B38A2FCC439300D49DDC /* ContentView.swift in Sources */,
 				06A6B38B2FCC439300D49DDC /* LiveVideoTranslateApp.swift in Sources */,
+				06A6B4232FCC44E300D49DDC /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
