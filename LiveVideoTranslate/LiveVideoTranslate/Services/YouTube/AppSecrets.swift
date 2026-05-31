@@ -9,8 +9,7 @@ import Foundation
 
 enum AppSecrets {
     static var youTubeAPIKey: String {
-        let key = (Bundle.main.object(forInfoDictionaryKey: "YouTubeAPIKey") as? String)
-            ?? (Bundle.main.object(forInfoDictionaryKey: "API_KEY") as? String)
+        let key = (Bundle.main.object(forInfoDictionaryKey: "API_KEY") as? String)
             ?? ""
         return key.trimmingCharacters(in: .whitespacesAndNewlines)
     }
