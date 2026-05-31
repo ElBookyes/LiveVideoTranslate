@@ -32,6 +32,7 @@ struct SearchVideosScreen: View {
             content
         }
         .background(Theme.appBg.ignoresSafeArea())
+        .keyboardDoneButton()
         .onAppear {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { focused = true }
         }

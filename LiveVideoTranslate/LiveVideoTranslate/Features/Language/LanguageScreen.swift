@@ -39,6 +39,7 @@ struct LanguageScreen: View {
             applyBar
         }
         .background(Theme.appBg.ignoresSafeArea())
+        .keyboardDoneButton()
     }
 
     private var header: some View {
