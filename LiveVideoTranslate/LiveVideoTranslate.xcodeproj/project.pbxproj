@@ -12,7 +12,6 @@
 		06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3772FCC439300D49DDC /* SharedData.swift */; };
 		06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B37B2FCC439300D49DDC /* WhisperImplement.m */; };
 		06A6B3892FCC439300D49DDC /* WhisperViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B37D2FCC439300D49DDC /* WhisperViewModel.swift */; };
-		06A6B38A2FCC439300D49DDC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3812FCC439300D49DDC /* ContentView.swift */; };
 		06A6B38B2FCC439300D49DDC /* LiveVideoTranslateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3842FCC439300D49DDC /* LiveVideoTranslateApp.swift */; };
 		06A6B38C2FCC439300D49DDC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B37F2FCC439300D49DDC /* Assets.xcassets */; };
 		06A6B38D2FCC439300D49DDC /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3802FCC439300D49DDC /* Config.xcconfig */; };
@@ -119,7 +118,6 @@
 		06A6B37D2FCC439300D49DDC /* WhisperViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperViewModel.swift; sourceTree = "<group>"; };
 		06A6B37F2FCC439300D49DDC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		06A6B3802FCC439300D49DDC /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
-		06A6B3812FCC439300D49DDC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		06A6B3822FCC439300D49DDC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		06A6B3832FCC439300D49DDC /* LiveVideoTranslate.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiveVideoTranslate.entitlements; sourceTree = "<group>"; };
 		06A6B3842FCC439300D49DDC /* LiveVideoTranslateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveVideoTranslateApp.swift; sourceTree = "<group>"; };
@@ -268,7 +266,6 @@
 				06A6B37E2FCC439300D49DDC /* WhisperViewModel */,
 				06A6B37F2FCC439300D49DDC /* Assets.xcassets */,
 				06A6B3802FCC439300D49DDC /* Config.xcconfig */,
-				06A6B3812FCC439300D49DDC /* ContentView.swift */,
 				06A6B3822FCC439300D49DDC /* Info.plist */,
 				06A6B3832FCC439300D49DDC /* LiveVideoTranslate.entitlements */,
 				06A6B3842FCC439300D49DDC /* LiveVideoTranslateApp.swift */,
@@ -638,7 +635,6 @@
 				06A6B4532FCC4CE900D49DDC /* PulsingDot.swift in Sources */,
 				06A6B4512FCC4CD800D49DDC /* PillTabBar.swift in Sources */,
 				06A6B4492FCC4C3C00D49DDC /* CaptionBox.swift in Sources */,
-				06A6B38A2FCC439300D49DDC /* ContentView.swift in Sources */,
 				06A6B44B2FCC4C9500D49DDC /* CategoryButton.swift in Sources */,
 				06A6B38B2FCC439300D49DDC /* LiveVideoTranslateApp.swift in Sources */,
 				06C1EBA42FCC6B4600057C92 /* VoicePage.swift in Sources */,
