@@ -8,6 +8,25 @@
 
 /* Begin PBXBuildFile section */
 		062A6C282F81953700124E6A /* audioFlow.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 062A6C1F2F81953600124E6A /* audioFlow.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		06A6B3862FCC439300D49DDC /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3752FCC439300D49DDC /* GlobalConstants.swift */; };
+		06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3772FCC439300D49DDC /* SharedData.swift */; };
+		06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B37B2FCC439300D49DDC /* WhisperImplement.m */; };
+		06A6B3892FCC439300D49DDC /* WhisperViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B37D2FCC439300D49DDC /* WhisperViewModel.swift */; };
+		06A6B38A2FCC439300D49DDC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3812FCC439300D49DDC /* ContentView.swift */; };
+		06A6B38B2FCC439300D49DDC /* LiveVideoTranslateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3842FCC439300D49DDC /* LiveVideoTranslateApp.swift */; };
+		06A6B38C2FCC439300D49DDC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B37F2FCC439300D49DDC /* Assets.xcassets */; };
+		06A6B38D2FCC439300D49DDC /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3802FCC439300D49DDC /* Config.xcconfig */; };
+		06A6B38F2FCC439300D49DDC /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3752FCC439300D49DDC /* GlobalConstants.swift */; };
+		06A6B3902FCC439300D49DDC /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3772FCC439300D49DDC /* SharedData.swift */; };
+		06A6B3932FCC439700D49DDC /* LiveVideoTranslateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3912FCC439700D49DDC /* LiveVideoTranslateTests.swift */; };
+		06A6B3972FCC439900D49DDC /* LiveVideoTranslateUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3942FCC439900D49DDC /* LiveVideoTranslateUITests.swift */; };
+		06A6B3982FCC439900D49DDC /* LiveVideoTranslateUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3952FCC439900D49DDC /* LiveVideoTranslateUITestsLaunchTests.swift */; };
+		06A6B39E2FCC439B00D49DDC /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B39B2FCC439B00D49DDC /* SampleHandler.swift */; };
+		06A6B3A12FCC439C00D49DDC /* whisper.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 06A6B39F2FCC439C00D49DDC /* whisper.xcframework */; };
+		06A6B3A22FCC439C00D49DDC /* whisper.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 06A6B39F2FCC439C00D49DDC /* whisper.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		06A6B3A72FCC43CA00D49DDC /* ggml-base.en.bin in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A42FCC43CA00D49DDC /* ggml-base.en.bin */; };
+		06A6B3A82FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A52FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc */; };
+		06A6B3A92FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */; };
 		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
@@ -42,6 +61,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				06A6B3A22FCC439C00D49DDC /* whisper.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -64,83 +84,29 @@
 		06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveVideoTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		06A6B3752FCC439300D49DDC /* GlobalConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstants.swift; sourceTree = "<group>"; };
+		06A6B3772FCC439300D49DDC /* SharedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedData.swift; sourceTree = "<group>"; };
+		06A6B3792FCC439300D49DDC /* LiveVideoTranslate-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "LiveVideoTranslate-Bridging-Header.h"; sourceTree = "<group>"; };
+		06A6B37A2FCC439300D49DDC /* WhisperImplement.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WhisperImplement.h; sourceTree = "<group>"; };
+		06A6B37B2FCC439300D49DDC /* WhisperImplement.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WhisperImplement.m; sourceTree = "<group>"; };
+		06A6B37D2FCC439300D49DDC /* WhisperViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhisperViewModel.swift; sourceTree = "<group>"; };
+		06A6B37F2FCC439300D49DDC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		06A6B3802FCC439300D49DDC /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		06A6B3812FCC439300D49DDC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		06A6B3822FCC439300D49DDC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		06A6B3832FCC439300D49DDC /* LiveVideoTranslate.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiveVideoTranslate.entitlements; sourceTree = "<group>"; };
+		06A6B3842FCC439300D49DDC /* LiveVideoTranslateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveVideoTranslateApp.swift; sourceTree = "<group>"; };
+		06A6B3912FCC439700D49DDC /* LiveVideoTranslateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveVideoTranslateTests.swift; sourceTree = "<group>"; };
+		06A6B3942FCC439900D49DDC /* LiveVideoTranslateUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveVideoTranslateUITests.swift; sourceTree = "<group>"; };
+		06A6B3952FCC439900D49DDC /* LiveVideoTranslateUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveVideoTranslateUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		06A6B3992FCC439B00D49DDC /* audioFlow.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = audioFlow.entitlements; sourceTree = "<group>"; };
+		06A6B39A2FCC439B00D49DDC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		06A6B39B2FCC439B00D49DDC /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		06A6B39F2FCC439C00D49DDC /* whisper.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = whisper.xcframework; sourceTree = "<group>"; };
+		06A6B3A42FCC43CA00D49DDC /* ggml-base.en.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "ggml-base.en.bin"; sourceTree = "<group>"; };
+		06A6B3A52FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = "ggml-base.en-encoder.mlmodelc"; sourceTree = "<group>"; };
+		06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "ggml-silero-v6.2.0.bin"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		062A6C2C2F81953700124E6A /* Exceptions for "audioFlow" folder in "audioFlow" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 062A6C1E2F81953600124E6A /* audioFlow */;
-		};
-		06C63CBF2F825D7C00CE2446 /* Exceptions for "LiveVideoTranslate" folder in "audioFlow" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Globals/GlobalConstants.swift,
-				SharedData/SharedData.swift,
-			);
-			target = 062A6C1E2F81953600124E6A /* audioFlow */;
-		};
-		06D0D6A02FC9AFF700804FBB /* Exceptions for "LiveVideoTranslate" folder in "LiveVideoTranslate" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 06686DA92F41DE6200B7FC63 /* LiveVideoTranslate */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-		0602FF862F5DBA71007619DA /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */ = {
-			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
-			attributesByRelativePath = {
-				whisper.xcframework = (CodeSignOnCopy, RemoveHeadersOnCopy, );
-			};
-			buildPhase = 0602FF852F5DBA71007619DA /* Embed Frameworks */;
-			membershipExceptions = (
-				whisper.xcframework,
-			);
-		};
-/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		062A6C222F81953700124E6A /* audioFlow */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				062A6C2C2F81953700124E6A /* Exceptions for "audioFlow" folder in "audioFlow" target */,
-			);
-			path = audioFlow;
-			sourceTree = "<group>";
-		};
-		06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				06D0D6A02FC9AFF700804FBB /* Exceptions for "LiveVideoTranslate" folder in "LiveVideoTranslate" target */,
-				06C63CBF2F825D7C00CE2446 /* Exceptions for "LiveVideoTranslate" folder in "audioFlow" target */,
-			);
-			path = LiveVideoTranslate;
-			sourceTree = "<group>";
-		};
-		06686DBA2F41DE6500B7FC63 /* LiveVideoTranslateTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = LiveVideoTranslateTests;
-			sourceTree = "<group>";
-		};
-		06686DC42F41DE6500B7FC63 /* LiveVideoTranslateUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = LiveVideoTranslateUITests;
-			sourceTree = "<group>";
-		};
-		068A8E512F41F740004E9646 /* Frameworks */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				0602FF862F5DBA71007619DA /* Exceptions for "Frameworks" folder in "Embed Frameworks" phase from "LiveVideoTranslate" target */,
-			);
-			path = Frameworks;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		062A6C1C2F81953600124E6A /* Frameworks */ = {
@@ -154,6 +120,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06A6B3A12FCC439C00D49DDC /* whisper.xcframework in Frameworks */,
 				06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -178,11 +145,11 @@
 		06686DA12F41DE6200B7FC63 = {
 			isa = PBXGroup;
 			children = (
-				06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */,
-				06686DBA2F41DE6500B7FC63 /* LiveVideoTranslateTests */,
-				06686DC42F41DE6500B7FC63 /* LiveVideoTranslateUITests */,
-				062A6C222F81953700124E6A /* audioFlow */,
-				068A8E512F41F740004E9646 /* Frameworks */,
+				06A6B3852FCC439300D49DDC /* LiveVideoTranslate */,
+				06A6B3922FCC439700D49DDC /* LiveVideoTranslateTests */,
+				06A6B3962FCC439900D49DDC /* LiveVideoTranslateUITests */,
+				06A6B39C2FCC439B00D49DDC /* audioFlow */,
+				06A6B3A02FCC439C00D49DDC /* Frameworks */,
 				06686DAB2F41DE6200B7FC63 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -196,6 +163,103 @@
 				062A6C1F2F81953600124E6A /* audioFlow.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		06A6B3762FCC439300D49DDC /* Globals */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B3752FCC439300D49DDC /* GlobalConstants.swift */,
+			);
+			path = Globals;
+			sourceTree = "<group>";
+		};
+		06A6B3782FCC439300D49DDC /* SharedData */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B3772FCC439300D49DDC /* SharedData.swift */,
+			);
+			path = SharedData;
+			sourceTree = "<group>";
+		};
+		06A6B37C2FCC439300D49DDC /* WhisperImplement */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B3792FCC439300D49DDC /* LiveVideoTranslate-Bridging-Header.h */,
+				06A6B37A2FCC439300D49DDC /* WhisperImplement.h */,
+				06A6B37B2FCC439300D49DDC /* WhisperImplement.m */,
+			);
+			path = WhisperImplement;
+			sourceTree = "<group>";
+		};
+		06A6B37E2FCC439300D49DDC /* WhisperViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B37D2FCC439300D49DDC /* WhisperViewModel.swift */,
+			);
+			path = WhisperViewModel;
+			sourceTree = "<group>";
+		};
+		06A6B3852FCC439300D49DDC /* LiveVideoTranslate */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B3A32FCC43A500D49DDC /* Models */,
+				06A6B3762FCC439300D49DDC /* Globals */,
+				06A6B3782FCC439300D49DDC /* SharedData */,
+				06A6B37C2FCC439300D49DDC /* WhisperImplement */,
+				06A6B37E2FCC439300D49DDC /* WhisperViewModel */,
+				06A6B37F2FCC439300D49DDC /* Assets.xcassets */,
+				06A6B3802FCC439300D49DDC /* Config.xcconfig */,
+				06A6B3812FCC439300D49DDC /* ContentView.swift */,
+				06A6B3822FCC439300D49DDC /* Info.plist */,
+				06A6B3832FCC439300D49DDC /* LiveVideoTranslate.entitlements */,
+				06A6B3842FCC439300D49DDC /* LiveVideoTranslateApp.swift */,
+			);
+			path = LiveVideoTranslate;
+			sourceTree = "<group>";
+		};
+		06A6B3922FCC439700D49DDC /* LiveVideoTranslateTests */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B3912FCC439700D49DDC /* LiveVideoTranslateTests.swift */,
+			);
+			path = LiveVideoTranslateTests;
+			sourceTree = "<group>";
+		};
+		06A6B3962FCC439900D49DDC /* LiveVideoTranslateUITests */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B3942FCC439900D49DDC /* LiveVideoTranslateUITests.swift */,
+				06A6B3952FCC439900D49DDC /* LiveVideoTranslateUITestsLaunchTests.swift */,
+			);
+			path = LiveVideoTranslateUITests;
+			sourceTree = "<group>";
+		};
+		06A6B39C2FCC439B00D49DDC /* audioFlow */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B3992FCC439B00D49DDC /* audioFlow.entitlements */,
+				06A6B39A2FCC439B00D49DDC /* Info.plist */,
+				06A6B39B2FCC439B00D49DDC /* SampleHandler.swift */,
+			);
+			path = audioFlow;
+			sourceTree = "<group>";
+		};
+		06A6B3A02FCC439C00D49DDC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B39F2FCC439C00D49DDC /* whisper.xcframework */,
+			);
+			path = Frameworks;
+			sourceTree = "<group>";
+		};
+		06A6B3A32FCC43A500D49DDC /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B3A42FCC43CA00D49DDC /* ggml-base.en.bin */,
+				06A6B3A52FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc */,
+				06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -212,9 +276,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				062A6C222F81953700124E6A /* audioFlow */,
 			);
 			name = audioFlow;
 			packageProductDependencies = (
@@ -238,10 +299,6 @@
 			dependencies = (
 				062A6C272F81953700124E6A /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */,
-				068A8E512F41F740004E9646 /* Frameworks */,
-			);
 			name = LiveVideoTranslate;
 			packageProductDependencies = (
 				06C63CF32F8270C800CE2446 /* YouTubePlayerKit */,
@@ -263,9 +320,6 @@
 			dependencies = (
 				06686DB92F41DE6500B7FC63 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				06686DBA2F41DE6500B7FC63 /* LiveVideoTranslateTests */,
-			);
 			name = LiveVideoTranslateTests;
 			packageProductDependencies = (
 			);
@@ -285,9 +339,6 @@
 			);
 			dependencies = (
 				06686DC32F41DE6500B7FC63 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				06686DC42F41DE6500B7FC63 /* LiveVideoTranslateUITests */,
 			);
 			name = LiveVideoTranslateUITests;
 			packageProductDependencies = (
@@ -360,6 +411,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06A6B3A72FCC43CA00D49DDC /* ggml-base.en.bin in Resources */,
+				06A6B3A82FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc in Resources */,
+				06A6B3A92FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin in Resources */,
+				06A6B38C2FCC439300D49DDC /* Assets.xcassets in Resources */,
+				06A6B38D2FCC439300D49DDC /* Config.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -384,6 +440,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06A6B38F2FCC439300D49DDC /* GlobalConstants.swift in Sources */,
+				06A6B3902FCC439300D49DDC /* SharedData.swift in Sources */,
+				06A6B39E2FCC439B00D49DDC /* SampleHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -391,6 +450,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06A6B3862FCC439300D49DDC /* GlobalConstants.swift in Sources */,
+				06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */,
+				06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */,
+				06A6B3892FCC439300D49DDC /* WhisperViewModel.swift in Sources */,
+				06A6B38A2FCC439300D49DDC /* ContentView.swift in Sources */,
+				06A6B38B2FCC439300D49DDC /* LiveVideoTranslateApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -398,6 +463,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06A6B3932FCC439700D49DDC /* LiveVideoTranslateTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -405,6 +471,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				06A6B3972FCC439900D49DDC /* LiveVideoTranslateUITests.swift in Sources */,
+				06A6B3982FCC439900D49DDC /* LiveVideoTranslateUITestsLaunchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -499,8 +567,7 @@
 		};
 		06686DC92F41DE6500B7FC63 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReferenceAnchor = 06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */;
-			baseConfigurationReferenceRelativePath = Config.xcconfig;
+			baseConfigurationReference = 06A6B3802FCC439300D49DDC /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -564,8 +631,7 @@
 		};
 		06686DCA2F41DE6500B7FC63 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReferenceAnchor = 06686DAC2F41DE6200B7FC63 /* LiveVideoTranslate */;
-			baseConfigurationReferenceRelativePath = Config.xcconfig;
+			baseConfigurationReference = 06A6B3802FCC439300D49DDC /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
