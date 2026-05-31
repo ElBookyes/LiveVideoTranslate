@@ -12,7 +12,7 @@ struct VideoPage: View {
     @EnvironmentObject private var vm: WhisperViewModel
     @EnvironmentObject private var broadcast: BroadcastController
 
-    @StateObject private var suggestions = SearchViewModel()
+    @StateObject private var suggestions = SearchVideosViewModel()
     @State private var selectedCategory = ""
     // True between tapping "Start translating" and the extension reporting it's live.
     @State private var pendingStart = false
@@ -186,7 +186,7 @@ struct VideoPage: View {
     private var browseSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionLabel(text: "Browse categories")
-            CategoryChips(selected: $selectedCategory)
+            CategoryButtons(selected: $selectedCategory)
         }
         .onChange(of: selectedCategory) { id in
             guard let category = VideoCategory.all.first(where: { $0.id == id }) else { return }

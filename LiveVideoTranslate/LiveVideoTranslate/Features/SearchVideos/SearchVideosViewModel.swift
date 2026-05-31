@@ -9,7 +9,7 @@ import SwiftUI
 import Combine
 
 @MainActor
-final class SearchViewModel: ObservableObject {
+final class SearchVideosViewModel: ObservableObject {
     @Published var query = ""
     @Published var results: [YouTubeVideo] = []
     @Published var isLoading = false

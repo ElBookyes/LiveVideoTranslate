@@ -19,9 +19,9 @@ private struct SearchFilter: Identifiable {
     ]
 }
 
-struct SearchScreen: View {
+struct SearchVideosScreen: View {
     @EnvironmentObject private var appState: AppState
-    @StateObject private var vm = SearchViewModel()
+    @StateObject private var vm = SearchVideosViewModel()
     @FocusState private var focused: Bool
 
     @State private var filterIndices: [String: Int] = [:]

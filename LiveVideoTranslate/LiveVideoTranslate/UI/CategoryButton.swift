@@ -23,7 +23,7 @@ struct VideoCategory: Identifiable {
     ]
 }
 
-struct CategoryChip: View {
+struct CategoryButton: View {
     let label: String
     let count: String
     let active: Bool
@@ -51,14 +51,14 @@ struct CategoryChip: View {
     }
 }
 
-struct CategoryChips: View {
+struct CategoryButtons: View {
     @Binding var selected: String
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 9) {
                 ForEach(VideoCategory.all) { cat in
-                    CategoryChip(label: cat.label, count: cat.count, active: cat.id == selected) {
+                    CategoryButton(label: cat.label, count: cat.count, active: cat.id == selected) {
                         selected = cat.id
                     }
                 }
