@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		062A6C282F81953700124E6A /* audioFlow.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 062A6C1F2F81953600124E6A /* audioFlow.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		066428092FCC785400455D09 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066428082FCC785400455D09 /* HomeView.swift */; };
 		06A6B3862FCC439300D49DDC /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3752FCC439300D49DDC /* GlobalConstants.swift */; };
 		06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3772FCC439300D49DDC /* SharedData.swift */; };
 		06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B37B2FCC439300D49DDC /* WhisperImplement.m */; };
@@ -107,6 +108,7 @@
 
 /* Begin PBXFileReference section */
 		062A6C1F2F81953600124E6A /* audioFlow.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = audioFlow.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		066428082FCC785400455D09 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HomeView.swift; path = ../HomeView.swift; sourceTree = SOURCE_ROOT; };
 		06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveVideoTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -269,6 +271,7 @@
 				06A6B3822FCC439300D49DDC /* Info.plist */,
 				06A6B3832FCC439300D49DDC /* LiveVideoTranslate.entitlements */,
 				06A6B3842FCC439300D49DDC /* LiveVideoTranslateApp.swift */,
+				066428082FCC785400455D09 /* HomeView.swift */,
 			);
 			path = LiveVideoTranslate;
 			sourceTree = "<group>";
@@ -635,6 +638,7 @@
 				06A6B4532FCC4CE900D49DDC /* PulsingDot.swift in Sources */,
 				06A6B4512FCC4CD800D49DDC /* PillTabBar.swift in Sources */,
 				06A6B4492FCC4C3C00D49DDC /* CaptionBox.swift in Sources */,
+				066428092FCC785400455D09 /* HomeView.swift in Sources */,
 				06A6B44B2FCC4C9500D49DDC /* CategoryButton.swift in Sources */,
 				06A6B38B2FCC439300D49DDC /* LiveVideoTranslateApp.swift in Sources */,
 				06C1EBA42FCC6B4600057C92 /* VoicePage.swift in Sources */,
