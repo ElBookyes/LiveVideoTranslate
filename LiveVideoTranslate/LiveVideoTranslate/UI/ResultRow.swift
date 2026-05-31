@@ -13,33 +13,40 @@ struct VideoThumbnail: View {
     var cornerRadius: CGFloat = Theme.radius
 
     var body: some View {
-        ZStack(alignment: .bottomTrailing) {
-            AsyncImage(url: url) { phase in
-                switch phase {
-                case .success(let image):
-                    image.resizable().aspectRatio(contentMode: .fill)
-                default:
-                    Theme.card
+        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            .fill(Theme.card)
+            .aspectRatio(16.0 / 9.0, contentMode: .fit)
+            .overlay {
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let image):
+                        image.resizable().scaledToFill()
+                    case .failure:
+                        Image(systemName: "play.rectangle")
+                            .font(.system(size: 22))
+                            .foregroundColor(Theme.ghost)
+                    default:
+                        Color.clear
+                    }
                 }
             }
-            .aspectRatio(16.0 / 9.0, contentMode: .fill)
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(Theme.cardBorder, lineWidth: 1)
             )
-
-            if !duration.isEmpty {
-                Text(duration)
-                    .font(Theme.mono(11, .medium))
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(Color.black.opacity(0.78))
-                    .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-                    .padding(6)
+            .overlay(alignment: .bottomTrailing) {
+                if !duration.isEmpty {
+                    Text(duration)
+                        .font(Theme.mono(11, .medium))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Color.black.opacity(0.78))
+                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                        .padding(6)
+                }
             }
-        }
     }
 }
 
