@@ -88,9 +88,7 @@ struct VoicePage: View {
             Button(action: toggle) {
                 ZStack {
                     if listening || !started {
-                        Circle().strokeBorder(Theme.accent, lineWidth: 2)
-                            .opacity(0.35)
-                            .scaleEffect(1.35)
+                        MicPulseRings()
                     }
                     Circle()
                         .fill(micFill)
@@ -144,5 +142,29 @@ struct VoicePage: View {
         }
         if !vm.isRealtime { vm.setRealtime(true) }
         vm.toggleCapture()   // start/pause mic capture; isCapturing reflects state
+    }
+}
+
+/// Expanding pulse rings drawn behind the mic button.
+private struct MicPulseRings: View {
+    var color: Color = Theme.accent
+    @State private var animate = false
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<2, id: \.self) { i in
+                Circle()
+                    .stroke(color, lineWidth: 2)
+                    .scaleEffect(animate ? 1.65 : 1.0)
+                    .opacity(animate ? 0 : 0.5)
+                    .animation(
+                        .easeOut(duration: 1.8)
+                            .repeatForever(autoreverses: false)
+                            .delay(Double(i) * 0.9),
+                        value: animate
+                    )
+            }
+        }
+        .onAppear { animate = true }
     }
 }

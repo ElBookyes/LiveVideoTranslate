@@ -12,34 +12,35 @@ struct VideoEmptyState: View {
     var onSearch: () -> Void
 
     var body: some View {
-        VStack(spacing: 14) {
-            Text("NO VIDEO LOADED")
-                .font(Theme.mono(10.5))
-                .tracking(2)
-                .foregroundColor(Theme.ghost)
-            Button(action: onSearch) {
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass")
-                    Text("Search a video")
+        RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+            .fill(Theme.card)
+            .aspectRatio(16.0 / 9.0, contentMode: .fit)
+            .overlay {
+                VStack(spacing: 14) {
+                    Text("NO VIDEO LOADED")
+                        .font(Theme.mono(10.5))
+                        .tracking(2)
+                        .foregroundColor(Theme.ghost)
+                    Button(action: onSearch) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "magnifyingglass")
+                            Text("Search a video")
+                        }
+                        .font(Theme.sans(14.5, .semibold))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 11)
+                        .background(Theme.accent)
+                        .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
                 }
-                .font(Theme.sans(14.5, .semibold))
-                .foregroundColor(.white)
-                .padding(.horizontal, 18)
-                .padding(.vertical, 11)
-                .background(Theme.accent)
-                .clipShape(Capsule())
             }
-            .buttonStyle(.plain)
-        }
-        .frame(maxWidth: .infinity)
-        .aspectRatio(16.0 / 9.0, contentMode: .fit)
-        .background(Theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
-                .strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [5]))
-                .foregroundColor(Theme.hairline)
-        )
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous)
+                    .strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [5]))
+                    .foregroundColor(Theme.hairline)
+            )
     }
 }
 
