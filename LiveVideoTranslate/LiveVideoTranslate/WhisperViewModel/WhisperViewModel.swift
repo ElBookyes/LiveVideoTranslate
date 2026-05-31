@@ -10,12 +10,21 @@ import Combine
 
 private let kMinSamplesBeforeTranscribe = 16000 * 2 // ~2 seconds at 16 kHz
 
+// A single transcription line displayed by the UI (caption box / voice transcript).
+struct TranscriptLine: Identifiable, Equatable {
+    let id: Int
+    let text: String
+    let isLive: Bool
+}
+
 @MainActor
 class WhisperViewModel: ObservableObject {
     @Published var resultText = "Press Record to start"
     @Published var isCapturing = false
     @Published var isRealtime = false
     @Published var isBroadcastTranscribing = false
+
+    @Published var lines: [TranscriptLine] = []
 
     private let bridge: WhisperImplement
     private var broadcastTimer: Timer?
@@ -25,15 +34,28 @@ class WhisperViewModel: ObservableObject {
     init() {
         bridge = WhisperImplement()
         bridge.onTranscription = { [weak self] result in
-            self?.resultText = result
+            guard let strongSelf = self else { return }
+            strongSelf.resultText = result
+            strongSelf.updateLines(from: result)
         }
         bridge.onStatusChange = { [weak self] capturing in
-            self?.isCapturing = capturing
+            guard let strongSelf = self else { return }
+            strongSelf.isCapturing = capturing
         }
     }
 
+    // MARK: - Microphone capture (Voice tab)
+
     func toggleCapture() {
-        isCapturing ? bridge.stopCapturing() : bridge.startCapturing()
+        if isCapturing {
+            bridge.stopCapturing()
+        } else {
+            // Mutual exclusion: the mic and the broadcast feed share one bridge buffer.
+            if isBroadcastTranscribing { stopBroadcastTranscription() }
+            clearTranscript()
+            bridge.resetBuffer()
+            bridge.startCapturing()
+        }
     }
 
     func transcribe() {
@@ -43,6 +65,43 @@ class WhisperViewModel: ObservableObject {
     func toggleRealtime() {
         isRealtime.toggle()
         bridge.isRealtime = isRealtime
+    }
+
+    func setRealtime(_ on: Bool) {
+        isRealtime = on
+        bridge.isRealtime = on
+    }
+
+    // MARK: - Transcript lines
+
+    func clearTranscript() {
+        lines = []
+        resultText = ""
+    }
+
+    // Split the rolling transcription into sentences
+    private func updateLines(from text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { lines = []; return }
+
+        var pieces: [String] = []
+        var current = ""
+        for ch in trimmed {
+            current.append(ch)
+            if ".!?".contains(ch) {
+                let piece = current.trimmingCharacters(in: .whitespaces)
+                if !piece.isEmpty { pieces.append(piece) }
+                current = ""
+            }
+        }
+        let tail = current.trimmingCharacters(in: .whitespaces)
+        if !tail.isEmpty { pieces.append(tail) }
+        if pieces.isEmpty { pieces = [trimmed] }
+
+        let lastIndex = pieces.count - 1
+        lines = pieces.enumerated().map { idx, piece in
+            TranscriptLine(id: idx, text: piece, isLive: idx == lastIndex)
+        }
     }
 
     // MARK: - Broadcast Transcription
@@ -56,6 +115,10 @@ class WhisperViewModel: ObservableObject {
             resultText = "Error: cannot access shared container"
             return
         }
+
+        // Mutual exclusion with the mic path (shared bridge buffer).
+        if isCapturing { bridge.stopCapturing() }
+        clearTranscript()
 
         bridge.resetBuffer()
         broadcastSamplesAccumulated = 0
