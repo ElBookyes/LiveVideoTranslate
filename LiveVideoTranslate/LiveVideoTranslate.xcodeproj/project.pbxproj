@@ -50,6 +50,7 @@
 		06A6B4592FCC4D3100D49DDC /* TranscriptStreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4582FCC4D3100D49DDC /* TranscriptStreamView.swift */; };
 		06A6B45B2FCC4D4800D49DDC /* Waveform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B45A2FCC4D4800D49DDC /* Waveform.swift */; };
 		06A6B45F2FCC4E5000D49DDC /* BlurView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B45E2FCC4E5000D49DDC /* BlurView.swift */; };
+		06A6B4672FCC4F5100D49DDC /* VideoPlayerArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4662FCC4F5100D49DDC /* VideoPlayerArea.swift */; };
 		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
@@ -152,6 +153,7 @@
 		06A6B4582FCC4D3100D49DDC /* TranscriptStreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptStreamView.swift; sourceTree = "<group>"; };
 		06A6B45A2FCC4D4800D49DDC /* Waveform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Waveform.swift; sourceTree = "<group>"; };
 		06A6B45E2FCC4E5000D49DDC /* BlurView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlurView.swift; sourceTree = "<group>"; };
+		06A6B4662FCC4F5100D49DDC /* VideoPlayerArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerArea.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -333,6 +335,7 @@
 		06A6B4292FCC470900D49DDC /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				06A6B4652FCC4F3700D49DDC /* Video */,
 				06A6B42A2FCC471300D49DDC /* Language */,
 			);
 			path = Features;
@@ -393,6 +396,14 @@
 				06A6B45E2FCC4E5000D49DDC /* BlurView.swift */,
 			);
 			path = UI;
+			sourceTree = "<group>";
+		};
+		06A6B4652FCC4F3700D49DDC /* Video */ = {
+			isa = PBXGroup;
+			children = (
+				06A6B4662FCC4F5100D49DDC /* VideoPlayerArea.swift */,
+			);
+			path = Video;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -598,6 +609,7 @@
 				06A6B44D2FCC4CAB00D49DDC /* LanguagePill.swift in Sources */,
 				06A6B3892FCC439300D49DDC /* WhisperViewModel.swift in Sources */,
 				06A6B4572FCC4D1900D49DDC /* SearchBarButton.swift in Sources */,
+				06A6B4672FCC4F5100D49DDC /* VideoPlayerArea.swift in Sources */,
 				06A6B43E2FCC490900D49DDC /* YouTubeModels.swift in Sources */,
 				06A6B4382FCC47F900D49DDC /* SearchViewModel.swift in Sources */,
 				06A6B4252FCC451300D49DDC /* View+Theme.swift in Sources */,
