@@ -331,6 +331,7 @@
 		06A6B4292FCC470900D49DDC /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				06A6B4742FCC522D00D49DDC /* SearchVideos */,
 				06A6B4652FCC4F3700D49DDC /* Video */,
 				06A6B42A2FCC471300D49DDC /* Language */,
 			);
@@ -390,6 +391,13 @@
 				06A6B4682FCC4F8D00D49DDC /* VideoPage.swift */,
 			);
 			path = Video;
+			sourceTree = "<group>";
+		};
+		06A6B4742FCC522D00D49DDC /* SearchVideos */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = SearchVideos;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
