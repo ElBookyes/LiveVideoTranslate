@@ -49,6 +49,7 @@
 		06A6B45F2FCC4E5000D49DDC /* BlurView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B45E2FCC4E5000D49DDC /* BlurView.swift */; };
 		06A6B4672FCC4F5100D49DDC /* VideoPlayerArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4662FCC4F5100D49DDC /* VideoPlayerArea.swift */; };
 		06A6B4692FCC4F8D00D49DDC /* VideoPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4682FCC4F8D00D49DDC /* VideoPage.swift */; };
+		06A6B4762FCC527100D49DDC /* SearchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4752FCC527100D49DDC /* SearchScreen.swift */; };
 		06C63CF42F8270C800CE2446 /* YouTubePlayerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06C63CF32F8270C800CE2446 /* YouTubePlayerKit */; };
 /* End PBXBuildFile section */
 
@@ -150,6 +151,7 @@
 		06A6B45E2FCC4E5000D49DDC /* BlurView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlurView.swift; sourceTree = "<group>"; };
 		06A6B4662FCC4F5100D49DDC /* VideoPlayerArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerArea.swift; sourceTree = "<group>"; };
 		06A6B4682FCC4F8D00D49DDC /* VideoPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPage.swift; sourceTree = "<group>"; };
+		06A6B4752FCC527100D49DDC /* SearchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -396,6 +398,7 @@
 		06A6B4742FCC522D00D49DDC /* SearchVideos */ = {
 			isa = PBXGroup;
 			children = (
+				06A6B4752FCC527100D49DDC /* SearchScreen.swift */,
 			);
 			path = SearchVideos;
 			sourceTree = "<group>";
@@ -594,6 +597,7 @@
 				06A6B43A2FCC48B100D49DDC /* AppSecrets.swift in Sources */,
 				06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */,
 				06A6B4552FCC4D0200D49DDC /* ResultRow.swift in Sources */,
+				06A6B4762FCC527100D49DDC /* SearchScreen.swift in Sources */,
 				06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */,
 				06A6B4282FCC45B900D49DDC /* AppState.swift in Sources */,
 				06A6B4452FCC4BD800D49DDC /* BroadcastPicker.swift in Sources */,
