@@ -25,9 +25,16 @@ class SampleHandler: RPBroadcastSampleHandler {
         FileManager.default.createFile(atPath: url.path, contents: nil)
         fileHandle = try? FileHandle(forWritingTo: url)
         writeOffset = 0
-        
+
         SharedData.broadcastAudioWriteOffset = 0
         SharedData.isBroadcastActive = true
+
+        // Push a cross-process signal so the app starts its poll loop only
+        // after the broadcast has already started.
+        CFNotificationCenterPostNotification(
+            CFNotificationCenterGetDarwinNotifyCenter(),
+            CFNotificationName("LVT.broadcast.started" as CFString),
+            nil, nil, true)
     }
     
     override func broadcastPaused() {
@@ -43,6 +50,11 @@ class SampleHandler: RPBroadcastSampleHandler {
         SharedData.isBroadcastActive = false
         fileHandle?.closeFile()
         fileHandle = nil
+
+        CFNotificationCenterPostNotification(
+            CFNotificationCenterGetDarwinNotifyCenter(),
+            CFNotificationName("LVT.broadcast.finished" as CFString),
+            nil, nil, true)
     }
     
     private var sampleCount = 0
