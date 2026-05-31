@@ -70,9 +70,9 @@ struct VoicePage: View {
                              emphasized: true)
             .padding(.horizontal, 20)
             .mask(
-                LinearGradient(colors: [.clear, .black],
-                               startPoint: .top,
-                               endPoint: .init(x: 0.5, y: 0.06))
+                LinearGradient(colors: [.black, .clear],
+                               startPoint: .init(x: 0.5, y: 0.94),
+                               endPoint: .bottom)
             )
     }
 

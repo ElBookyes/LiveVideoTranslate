@@ -12,17 +12,33 @@ struct TranscriptStreamView: View {
     var placeholder: String = "Listening…"
     var emphasized: Bool = false
 
+    /// True while the scroll is resting at the top. We only re-pin to the newest line
+    /// when the user is already at the top — once they scroll down to read older text,
+    /// new captions won't yank them back.
+    @State private var atTop = true
+
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: emphasized ? 14 : 12) {
+                    Color.clear
+                        .frame(height: 0)
+                        .id("TOP")
+                        .background(
+                            GeometryReader { geo in
+                                Color.clear.preference(
+                                    key: TranscriptTopOffsetKey.self,
+                                    value: geo.frame(in: .named("transcriptScroll")).minY
+                                )
+                            }
+                        )
+
                     if lines.isEmpty {
                         Text(placeholder)
                             .font(Theme.sans(emphasized ? 17 : 15))
                             .foregroundColor(Theme.faint)
-                            .id("placeholder")
                     } else {
-                        ForEach(lines) { line in
+                        ForEach(lines.reversed()) { line in
                             lineView(line)
                                 .id(line.id)
                         }
@@ -31,12 +47,13 @@ struct TranscriptStreamView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, emphasized ? 4 : 6)
             }
+            .coordinateSpace(name: "transcriptScroll")
+            .onPreferenceChange(TranscriptTopOffsetKey.self) { minY in
+                atTop = minY > -12
+            }
             .onChange(of: lines.last?.id) { _ in
-                withAnimation(.easeOut(duration: 0.25)) {
-                    if let last = lines.last {
-                        proxy.scrollTo(last.id, anchor: .bottom)
-                    }
-                }
+                guard atTop else { return }
+                proxy.scrollTo("TOP", anchor: .top)
             }
         }
     }
@@ -58,7 +75,7 @@ struct TranscriptStreamView: View {
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     .strokeBorder(line.isLive ? Theme.accent : Theme.cardBorder, lineWidth: 1)
             )
-            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .transition(.move(edge: .top).combined(with: .opacity))
         } else {
             Text(line.text)
                 .font(Theme.sans(16, line.isLive ? .semibold : .regular))
@@ -76,3 +93,9 @@ struct TranscriptStreamView: View {
     }
 }
 
+private struct TranscriptTopOffsetKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
+    }
+}

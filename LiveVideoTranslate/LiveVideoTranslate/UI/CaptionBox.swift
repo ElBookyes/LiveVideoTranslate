@@ -35,9 +35,9 @@ struct CaptionBox: View {
                 .frame(height: 232)
                 .mask(
                     LinearGradient(
-                        colors: [.clear, .black],
-                        startPoint: .top,
-                        endPoint: .init(x: 0.5, y: 0.08)
+                        colors: [.black, .clear],
+                        startPoint: .init(x: 0.5, y: 0.92),
+                        endPoint: .bottom
                     )
                 )
         }
