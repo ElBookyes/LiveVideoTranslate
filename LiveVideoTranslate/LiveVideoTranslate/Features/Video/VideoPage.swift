@@ -159,7 +159,6 @@ struct VideoPage: View {
             } else {
                 Button(action: startTranslating) {
                     HStack(spacing: 9) {
-                        Image(systemName: "sparkles")
                         Text("Start translating")
                     }
                     .font(Theme.sans(16.5, .bold))
