@@ -26,8 +26,6 @@
 		06A6B39E2FCC439B00D49DDC /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B39B2FCC439B00D49DDC /* SampleHandler.swift */; };
 		06A6B3A12FCC439C00D49DDC /* whisper.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 06A6B39F2FCC439C00D49DDC /* whisper.xcframework */; };
 		06A6B3A22FCC439C00D49DDC /* whisper.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 06A6B39F2FCC439C00D49DDC /* whisper.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		06A6B3A72FCC43CA00D49DDC /* ggml-base.en.bin in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A42FCC43CA00D49DDC /* ggml-base.en.bin */; };
-		06A6B3A82FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A52FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc */; };
 		06A6B3A92FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin in Resources */ = {isa = PBXBuildFile; fileRef = 06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */; };
 		06A6B4232FCC44E300D49DDC /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4222FCC44E300D49DDC /* Theme.swift */; };
 		06A6B4252FCC451300D49DDC /* View+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4242FCC451300D49DDC /* View+Theme.swift */; };
@@ -134,8 +132,6 @@
 		06A6B39A2FCC439B00D49DDC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		06A6B39B2FCC439B00D49DDC /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
 		06A6B39F2FCC439C00D49DDC /* whisper.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = whisper.xcframework; sourceTree = "<group>"; };
-		06A6B3A42FCC43CA00D49DDC /* ggml-base.en.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "ggml-base.en.bin"; sourceTree = "<group>"; };
-		06A6B3A52FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = "ggml-base.en-encoder.mlmodelc"; sourceTree = "<group>"; };
 		06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "ggml-silero-v6.2.0.bin"; sourceTree = "<group>"; };
 		06A6B4222FCC44E300D49DDC /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		06A6B4242FCC451300D49DDC /* View+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Theme.swift"; sourceTree = "<group>"; };
@@ -326,8 +322,6 @@
 		06A6B3A32FCC43A500D49DDC /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				06A6B3A42FCC43CA00D49DDC /* ggml-base.en.bin */,
-				06A6B3A52FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc */,
 				06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */,
 			);
 			path = Models;
@@ -586,8 +580,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				06A6B3A72FCC43CA00D49DDC /* ggml-base.en.bin in Resources */,
-				06A6B3A82FCC43CA00D49DDC /* ggml-base.en-encoder.mlmodelc in Resources */,
 				06A6B3A92FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin in Resources */,
 				06A6B38C2FCC439300D49DDC /* Assets.xcassets in Resources */,
 				06A6B38D2FCC439300D49DDC /* Config.xcconfig in Resources */,
