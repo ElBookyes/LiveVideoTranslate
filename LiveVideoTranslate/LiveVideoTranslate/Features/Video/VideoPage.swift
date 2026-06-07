@@ -72,6 +72,8 @@ struct VideoPage: View {
             pendingStart = false
             if vm.isBroadcastTranscribing { vm.toggleBroadcastTranscription() }
         }
+        .onAppear { vm.setSourceLanguage(appState.sourceLanguage.whisperCode) }
+        .onChange(of: appState.sourceLanguage) { vm.setSourceLanguage($0.whisperCode) }
     }
 
     // MARK: Header

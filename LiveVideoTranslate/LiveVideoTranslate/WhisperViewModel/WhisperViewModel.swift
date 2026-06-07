@@ -72,6 +72,10 @@ class WhisperViewModel: ObservableObject {
         bridge.isRealtime = on
     }
 
+    func setSourceLanguage(_ code: String) {
+        bridge.languageCode = code
+    }
+
     // MARK: - Transcript lines
 
     func clearTranscript() {

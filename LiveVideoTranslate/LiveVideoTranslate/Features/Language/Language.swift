@@ -15,6 +15,16 @@ struct Language: Identifiable, Equatable, Hashable {
 
     var id: String { code }
 
+    var whisperCode: String {
+        switch code {
+        case "JP": return "ja"   
+        case "KR": return "ko"
+        case "CN": return "zh"
+        case "GR": return "el"
+        default:   return code.lowercased()
+        }
+    }
+
     static let all: [Language] = [
         Language(code: "EN", name: "English",    native: "English",   flag: "🇬🇧"),
         Language(code: "BG", name: "Bulgarian",  native: "Български",  flag: "🇧🇬"),

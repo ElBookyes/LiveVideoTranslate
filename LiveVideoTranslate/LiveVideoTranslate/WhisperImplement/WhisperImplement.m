@@ -49,6 +49,7 @@ void AudioInputCallback(void * inUserData,
 - (instancetype)init {
     self = [super init];
     if (self) {
+        _languageCode = @"en";
         [self loadModel];
         [self setupAudioSession];
         [self setupAudioFormat:&_stateInp.dataFormat];
@@ -154,6 +155,8 @@ void AudioInputCallback(void * inUserData,
     NSLog(@"Processing %d samples", _stateInp.n_samples);
     _stateInp.isTranscribing = true;
 
+    NSString *langCode = self.languageCode.length ? self.languageCode : @"en";
+
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         
         // In realtime mode, only process last MAX_AUDIO_SEC of audio
@@ -182,7 +185,7 @@ void AudioInputCallback(void * inUserData,
         params.print_timestamps = true;
         params.print_special    = false;
         params.translate        = false;
-        params.language         = "en";
+        params.language         = [langCode UTF8String];
         params.n_threads        = max_threads;
         params.offset_ms        = 0;
         params.no_context       = true;
