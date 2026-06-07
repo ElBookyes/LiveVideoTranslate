@@ -36,6 +36,7 @@ class WhisperViewModel: ObservableObject {
         baseURLString: "https://python-translate-production.up.railway.app"
     )!
     private var translationCache: [String: String] = [:]
+    private var lastTranslation: String?                    // keep showing until the next pass lands
     private var translateTask: Task<Void, Never>?
     private var translateScheduled = false
     private var deepLSource = "EN"
@@ -100,6 +101,7 @@ class WhisperViewModel: ObservableObject {
         translateTask?.cancel()
         translateScheduled = false
         translationCache.removeAll()
+        lastTranslation = nil
         lines = []
         resultText = ""
     }
@@ -108,24 +110,7 @@ class WhisperViewModel: ObservableObject {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { lines = []; return }
 
-        var pieces: [String] = []
-        var current = ""
-        for ch in trimmed {
-            current.append(ch)
-            if ".!?".contains(ch) {
-                let piece = current.trimmingCharacters(in: .whitespaces)
-                if !piece.isEmpty { pieces.append(piece) }
-                current = ""
-            }
-        }
-        let tail = current.trimmingCharacters(in: .whitespaces)
-        if !tail.isEmpty { pieces.append(tail) }
-        if pieces.isEmpty { pieces = [trimmed] }
-
-        let lastIndex = pieces.count - 1
-        lines = pieces.enumerated().map { idx, piece in
-            TranscriptLine(id: idx, source: piece, translation: nil, isLive: idx == lastIndex)
-        }
+        lines = [TranscriptLine(id: 0, source: trimmed, translation: nil, isLive: true)]
         applyTranslations()
         scheduleTranslation()
     }
@@ -143,7 +128,8 @@ class WhisperViewModel: ObservableObject {
         let passthrough = sourceEqualsTarget
         lines = lines.map { line in
             var l = line
-            l.translation = passthrough ? line.source : translationCache[cacheKey(line.source)]
+            l.translation = passthrough ? line.source
+                                        : (translationCache[cacheKey(line.source)] ?? lastTranslation)
             return l
         }
     }
@@ -181,6 +167,7 @@ class WhisperViewModel: ObservableObject {
                 ).translatedText
                 if Task.isCancelled { return }
                 translationCache[cacheKey(source)] = translated
+                lastTranslation = translated
                 applyTranslations()
             } catch {
                 // Hard failures won't fix themselves on retry — stop the pass.
