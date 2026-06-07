@@ -11,6 +11,8 @@
 		066428092FCC785400455D09 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066428082FCC785400455D09 /* HomeView.swift */; };
 		0664291D2FCC830F00455D09 /* KeyboardDoneToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0664291C2FCC830600455D09 /* KeyboardDoneToolbar.swift */; };
 		068E599E2FD38CEC00287B34 /* TranslationClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 068E599D2FD38CEC00287B34 /* TranslationClient.swift */; };
+		06A29B152FD5871600CEC7F0 /* ggml-base.bin in Resources */ = {isa = PBXBuildFile; fileRef = 06A29B142FD5871600CEC7F0 /* ggml-base.bin */; };
+		06A29B172FD5873600CEC7F0 /* ggml-base-encoder.mlmodelc in Resources */ = {isa = PBXBuildFile; fileRef = 06A29B162FD5873600CEC7F0 /* ggml-base-encoder.mlmodelc */; };
 		06A6B3862FCC439300D49DDC /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3752FCC439300D49DDC /* GlobalConstants.swift */; };
 		06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3772FCC439300D49DDC /* SharedData.swift */; };
 		06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B37B2FCC439300D49DDC /* WhisperImplement.m */; };
@@ -114,6 +116,8 @@
 		06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		068E599D2FD38CEC00287B34 /* TranslationClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationClient.swift; sourceTree = "<group>"; };
+		06A29B142FD5871600CEC7F0 /* ggml-base.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "ggml-base.bin"; sourceTree = "<group>"; };
+		06A29B162FD5873600CEC7F0 /* ggml-base-encoder.mlmodelc */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = "ggml-base-encoder.mlmodelc"; sourceTree = "<group>"; };
 		06A6B3752FCC439300D49DDC /* GlobalConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstants.swift; sourceTree = "<group>"; };
 		06A6B3772FCC439300D49DDC /* SharedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedData.swift; sourceTree = "<group>"; };
 		06A6B3792FCC439300D49DDC /* LiveVideoTranslate-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "LiveVideoTranslate-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -323,6 +327,8 @@
 			isa = PBXGroup;
 			children = (
 				06A6B3A62FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin */,
+				06A29B142FD5871600CEC7F0 /* ggml-base.bin */,
+				06A29B162FD5873600CEC7F0 /* ggml-base-encoder.mlmodelc */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -583,6 +589,8 @@
 				06A6B3A92FCC43CA00D49DDC /* ggml-silero-v6.2.0.bin in Resources */,
 				06A6B38C2FCC439300D49DDC /* Assets.xcassets in Resources */,
 				06A6B38D2FCC439300D49DDC /* Config.xcconfig in Resources */,
+				06A29B152FD5871600CEC7F0 /* ggml-base.bin in Resources */,
+				06A29B172FD5873600CEC7F0 /* ggml-base-encoder.mlmodelc in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
