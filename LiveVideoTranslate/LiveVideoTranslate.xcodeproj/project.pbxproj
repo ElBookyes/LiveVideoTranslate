@@ -10,6 +10,7 @@
 		062A6C282F81953700124E6A /* audioFlow.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 062A6C1F2F81953600124E6A /* audioFlow.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		066428092FCC785400455D09 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066428082FCC785400455D09 /* HomeView.swift */; };
 		0664291D2FCC830F00455D09 /* KeyboardDoneToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0664291C2FCC830600455D09 /* KeyboardDoneToolbar.swift */; };
+		068E599E2FD38CEC00287B34 /* TranslationClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 068E599D2FD38CEC00287B34 /* TranslationClient.swift */; };
 		06A6B3862FCC439300D49DDC /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3752FCC439300D49DDC /* GlobalConstants.swift */; };
 		06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3772FCC439300D49DDC /* SharedData.swift */; };
 		06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B37B2FCC439300D49DDC /* WhisperImplement.m */; };
@@ -114,6 +115,7 @@
 		06686DAA2F41DE6200B7FC63 /* LiveVideoTranslate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveVideoTranslate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DB72F41DE6500B7FC63 /* LiveVideoTranslateTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		06686DC12F41DE6500B7FC63 /* LiveVideoTranslateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveVideoTranslateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		068E599D2FD38CEC00287B34 /* TranslationClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationClient.swift; sourceTree = "<group>"; };
 		06A6B3752FCC439300D49DDC /* GlobalConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstants.swift; sourceTree = "<group>"; };
 		06A6B3772FCC439300D49DDC /* SharedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedData.swift; sourceTree = "<group>"; };
 		06A6B3792FCC439300D49DDC /* LiveVideoTranslate-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "LiveVideoTranslate-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -219,6 +221,14 @@
 				062A6C1F2F81953600124E6A /* audioFlow.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		068E599C2FD38C9700287B34 /* DeepL */ = {
+			isa = PBXGroup;
+			children = (
+				068E599D2FD38CEC00287B34 /* TranslationClient.swift */,
+			);
+			path = DeepL;
 			sourceTree = "<group>";
 		};
 		06A6B3762FCC439300D49DDC /* Globals */ = {
@@ -363,6 +373,7 @@
 		06A6B42E2FCC476100D49DDC /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				068E599C2FD38C9700287B34 /* DeepL */,
 				06A6B42F2FCC476800D49DDC /* YouTube */,
 			);
 			path = Services;
@@ -628,6 +639,7 @@
 				06A6B4452FCC4BD800D49DDC /* BroadcastPicker.swift in Sources */,
 				06A6B45B2FCC4D4800D49DDC /* Waveform.swift in Sources */,
 				06A6B4312FCC478800D49DDC /* YouTubeVideo.swift in Sources */,
+				068E599E2FD38CEC00287B34 /* TranslationClient.swift in Sources */,
 				06A6B44D2FCC4CAB00D49DDC /* LanguagePill.swift in Sources */,
 				06A6B3892FCC439300D49DDC /* WhisperViewModel.swift in Sources */,
 				06A6B4572FCC4D1900D49DDC /* SearchBarButton.swift in Sources */,

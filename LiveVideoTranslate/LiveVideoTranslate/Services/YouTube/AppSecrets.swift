@@ -13,4 +13,9 @@ enum AppSecrets {
             ?? ""
         return key.trimmingCharacters(in: .whitespacesAndNewlines)
     }
+    static var apiSecret: String {
+        let key = (Bundle.main.object(forInfoDictionaryKey: "API_SECRET") as? String)
+            ?? ""
+        return key.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 }
