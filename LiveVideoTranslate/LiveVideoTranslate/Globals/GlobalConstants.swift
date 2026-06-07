@@ -10,4 +10,5 @@ import Foundation
 enum Constants {
     static let appGroupId = "group.LVT.LiveVideoTranslate.sharedAudio"
     static let audioExtensionId = "LVT.LiveVideoTranslate.audioFlow"
+    static let baseURL = "https://python-translate-production.up.railway.app"
 }

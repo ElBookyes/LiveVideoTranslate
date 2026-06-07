@@ -33,7 +33,7 @@ class WhisperViewModel: ObservableObject {
     private var broadcastSamplesAccumulated: Int = 0
 
     private let translationService = TranslationService(
-        baseURLString: "https://python-translate-production.up.railway.app"
+        baseURLString: Constants.baseURL
     )!
     private var translationCache: [String: String] = [:]
     private var lastTranslation: String?                    // keep showing until the next pass lands
