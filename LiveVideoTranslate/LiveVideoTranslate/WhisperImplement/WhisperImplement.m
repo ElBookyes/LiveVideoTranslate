@@ -64,7 +64,7 @@ void AudioInputCallback(void * inUserData,
 }
 
 - (void)loadModel {
-    NSString *modelPath = [[NSBundle mainBundle] pathForResource:@"ggml-base.en" ofType:@"bin"];
+    NSString *modelPath = [[NSBundle mainBundle] pathForResource:@"ggml-small" ofType:@"bin"];
     if (!modelPath || ![[NSFileManager defaultManager] fileExistsAtPath:modelPath]) {
         NSLog(@"Model not found");
         return;
