@@ -17,6 +17,11 @@ struct TranscriptStreamView: View {
     /// new captions won't yank them back.
     @State private var atTop = true
 
+    /// Show translations only
+    private var visibleLines: [TranscriptLine] {
+        lines.filter { $0.translation != nil }
+    }
+
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView(showsIndicators: false) {
@@ -33,12 +38,12 @@ struct TranscriptStreamView: View {
                             }
                         )
 
-                    if lines.isEmpty {
+                    if visibleLines.isEmpty {
                         Text(placeholder)
                             .font(Theme.sans(emphasized ? 17 : 15))
                             .foregroundColor(Theme.faint)
                     } else {
-                        ForEach(lines.reversed()) { line in
+                        ForEach(visibleLines.reversed()) { line in
                             lineView(line)
                                 .id(line.id)
                         }
@@ -51,7 +56,7 @@ struct TranscriptStreamView: View {
             .onPreferenceChange(TranscriptTopOffsetKey.self) { minY in
                 atTop = minY > -12
             }
-            .onChange(of: lines.last?.id) { _ in
+            .onChange(of: visibleLines.last?.id) { _ in
                 guard atTop else { return }
                 proxy.scrollTo("TOP", anchor: .top)
             }
@@ -61,14 +66,12 @@ struct TranscriptStreamView: View {
     @ViewBuilder
     private func lineView(_ line: TranscriptLine) -> some View {
         let text = line.translation ?? line.source
-        let provisional = line.translation == nil
 
         if emphasized {
             VStack(alignment: .leading, spacing: 0) {
                 Text(text)
                     .font(Theme.sans(line.isLive ? 21 : 17, .semibold))
                     .foregroundColor(line.isLive ? Theme.text : Theme.sub)
-                    .opacity(provisional ? 0.55 : 1)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -84,7 +87,6 @@ struct TranscriptStreamView: View {
             Text(text)
                 .font(Theme.sans(16, line.isLive ? .semibold : .regular))
                 .foregroundColor(line.isLive ? Theme.text : Theme.sub)
-                .opacity(provisional ? 0.55 : 1)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.leading, line.isLive ? 9 : 0)
                 .overlay(alignment: .leading) {
