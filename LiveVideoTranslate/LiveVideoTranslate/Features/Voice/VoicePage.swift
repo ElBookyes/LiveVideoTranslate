@@ -42,8 +42,12 @@ struct VoicePage: View {
             }
         }
         .padding(.bottom, 90)   // clear the floating tab bar
-        .onAppear { vm.setSourceLanguage(appState.sourceLanguage.whisperCode) }
+        .onAppear {
+            vm.setSourceLanguage(appState.sourceLanguage.whisperCode)
+            vm.setTargetLanguage(appState.targetLanguage.deepLTargetCode)
+        }
         .onChange(of: appState.sourceLanguage) { vm.setSourceLanguage($0.whisperCode) }
+        .onChange(of: appState.targetLanguage) { vm.setTargetLanguage($0.deepLTargetCode) }
     }
 
     // MARK: Header

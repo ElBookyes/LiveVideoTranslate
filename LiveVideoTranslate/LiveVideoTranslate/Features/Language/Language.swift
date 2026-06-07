@@ -17,11 +17,24 @@ struct Language: Identifiable, Equatable, Hashable {
 
     var whisperCode: String {
         switch code {
-        case "JP": return "ja"   
+        case "JP": return "ja"
         case "KR": return "ko"
         case "CN": return "zh"
         case "GR": return "el"
         default:   return code.lowercased()
+        }
+    }
+
+    /// Some languages need a regional variant as a target.
+    var deepLTargetCode: String {
+        switch code {
+        case "EN": return "EN-US"
+        case "PT": return "PT-PT"
+        case "JP": return "JA"
+        case "KR": return "KO"
+        case "CN": return "ZH"
+        case "GR": return "EL"
+        default:   return code.uppercased()
         }
     }
 

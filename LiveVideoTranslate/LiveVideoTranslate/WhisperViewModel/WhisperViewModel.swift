@@ -13,7 +13,8 @@ private let kMinSamplesBeforeTranscribe = 16000 * 2 // ~2 seconds at 16 kHz
 // A single transcription line displayed by the UI (caption box / voice transcript).
 struct TranscriptLine: Identifiable, Equatable {
     let id: Int
-    let text: String
+    let source: String
+    var translation: String?
     let isLive: Bool
 }
 
@@ -30,6 +31,16 @@ class WhisperViewModel: ObservableObject {
     private var broadcastTimer: Timer?
     private var broadcastReadOffset: Int = 0
     private var broadcastSamplesAccumulated: Int = 0
+
+    private let translationService = TranslationService(
+        baseURLString: "https://python-translate-production.up.railway.app"
+    )!
+    private var translationCache: [String: String] = [:]
+    private var translateTask: Task<Void, Never>?
+    private var translateScheduled = false
+    private var deepLSource = "EN"
+    private var deepLTarget = "BG"
+    private let translationInterval: UInt64 = 500_000_000   // 0.5s throttle between passes
 
     init() {
         bridge = WhisperImplement()
@@ -74,16 +85,25 @@ class WhisperViewModel: ObservableObject {
 
     func setSourceLanguage(_ code: String) {
         bridge.languageCode = code
+        deepLSource = code.uppercased()
+        languagesChanged()
+    }
+
+    func setTargetLanguage(_ code: String) {
+        deepLTarget = code
+        languagesChanged()
     }
 
     // MARK: - Transcript lines
 
     func clearTranscript() {
+        translateTask?.cancel()
+        translateScheduled = false
+        translationCache.removeAll()
         lines = []
         resultText = ""
     }
 
-    // Split the rolling transcription into sentences
     private func updateLines(from text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { lines = []; return }
@@ -104,7 +124,70 @@ class WhisperViewModel: ObservableObject {
 
         let lastIndex = pieces.count - 1
         lines = pieces.enumerated().map { idx, piece in
-            TranscriptLine(id: idx, text: piece, isLive: idx == lastIndex)
+            TranscriptLine(id: idx, source: piece, translation: nil, isLive: idx == lastIndex)
+        }
+        applyTranslations()
+        scheduleTranslation()
+    }
+
+    // MARK: - Translation
+
+    private func cacheKey(_ source: String) -> String { "\(deepLSource)>\(deepLTarget):\(source)" }
+
+    private var sourceEqualsTarget: Bool {
+        let targetBase = deepLTarget.split(separator: "-").first.map(String.init) ?? deepLTarget
+        return deepLSource.uppercased() == targetBase.uppercased()
+    }
+
+    private func applyTranslations() {
+        let passthrough = sourceEqualsTarget
+        lines = lines.map { line in
+            var l = line
+            l.translation = passthrough ? line.source : translationCache[cacheKey(line.source)]
+            return l
+        }
+    }
+
+    private func languagesChanged() {
+        guard !lines.isEmpty else { return }
+        applyTranslations()
+        scheduleTranslation()
+    }
+
+    private func scheduleTranslation() {
+        guard !translateScheduled else { return }
+        translateScheduled = true
+        translateTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: self?.translationInterval ?? 500_000_000)
+            if !Task.isCancelled { await self?.translatePending() }
+            self?.translateScheduled = false
+        }
+    }
+
+    private func translatePending() async {
+        guard !sourceEqualsTarget else { applyTranslations(); return }
+
+        var seen = Set<String>()
+        let needed = lines
+            .map { $0.source }
+            .filter { translationCache[cacheKey($0)] == nil && seen.insert($0).inserted }
+        guard !needed.isEmpty else { return }
+
+        for source in needed {
+            if Task.isCancelled { return }
+            do {
+                let translated = try await translationService.translate(
+                    source, to: deepLTarget, from: deepLSource
+                ).translatedText
+                if Task.isCancelled { return }
+                translationCache[cacheKey(source)] = translated
+                applyTranslations()
+            } catch {
+                // Hard failures won't fix themselves on retry — stop the pass.
+                if case TranslationError.unauthorized = error { return }
+                if case TranslationError.quotaExceeded = error { return }
+                // Otherwise leave this line on its source fallback and try the next.
+            }
         }
     }
 
@@ -153,6 +236,8 @@ class WhisperViewModel: ObservableObject {
         isBroadcastTranscribing = false
         broadcastTimer?.invalidate()
         broadcastTimer = nil
+        translateTask?.cancel()
+        translateScheduled = false
         bridge.isRealtime = false
         isRealtime = false
     }

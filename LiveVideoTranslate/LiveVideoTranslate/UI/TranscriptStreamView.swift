@@ -60,11 +60,15 @@ struct TranscriptStreamView: View {
 
     @ViewBuilder
     private func lineView(_ line: TranscriptLine) -> some View {
+        let text = line.translation ?? line.source
+        let provisional = line.translation == nil
+
         if emphasized {
             VStack(alignment: .leading, spacing: 0) {
-                Text(line.text)
+                Text(text)
                     .font(Theme.sans(line.isLive ? 21 : 17, .semibold))
                     .foregroundColor(line.isLive ? Theme.text : Theme.sub)
+                    .opacity(provisional ? 0.55 : 1)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -77,9 +81,10 @@ struct TranscriptStreamView: View {
             )
             .transition(.move(edge: .top).combined(with: .opacity))
         } else {
-            Text(line.text)
+            Text(text)
                 .font(Theme.sans(16, line.isLive ? .semibold : .regular))
                 .foregroundColor(line.isLive ? Theme.text : Theme.sub)
+                .opacity(provisional ? 0.55 : 1)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.leading, line.isLive ? 9 : 0)
                 .overlay(alignment: .leading) {

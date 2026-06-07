@@ -13,6 +13,7 @@
 		06A29B152FD5871600CEC7F0 /* ggml-base.bin in Resources */ = {isa = PBXBuildFile; fileRef = 06A29B142FD5871600CEC7F0 /* ggml-base.bin */; };
 		06A29B172FD5873600CEC7F0 /* ggml-base-encoder.mlmodelc in Resources */ = {isa = PBXBuildFile; fileRef = 06A29B162FD5873600CEC7F0 /* ggml-base-encoder.mlmodelc */; };
 		06A29B1D2FD5928800CEC7F0 /* TranslationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A29B1C2FD5928200CEC7F0 /* TranslationModels.swift */; };
+		06A29B1F2FD595E200CEC7F0 /* TranslationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A29B1E2FD595D200CEC7F0 /* TranslationService.swift */; };
 		06A6B3862FCC439300D49DDC /* GlobalConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3752FCC439300D49DDC /* GlobalConstants.swift */; };
 		06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B3772FCC439300D49DDC /* SharedData.swift */; };
 		06A6B3882FCC439300D49DDC /* WhisperImplement.m in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B37B2FCC439300D49DDC /* WhisperImplement.m */; };
@@ -118,6 +119,7 @@
 		06A29B142FD5871600CEC7F0 /* ggml-base.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = "ggml-base.bin"; sourceTree = "<group>"; };
 		06A29B162FD5873600CEC7F0 /* ggml-base-encoder.mlmodelc */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = "ggml-base-encoder.mlmodelc"; sourceTree = "<group>"; };
 		06A29B1C2FD5928200CEC7F0 /* TranslationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationModels.swift; sourceTree = "<group>"; };
+		06A29B1E2FD595D200CEC7F0 /* TranslationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationService.swift; sourceTree = "<group>"; };
 		06A6B3752FCC439300D49DDC /* GlobalConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstants.swift; sourceTree = "<group>"; };
 		06A6B3772FCC439300D49DDC /* SharedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedData.swift; sourceTree = "<group>"; };
 		06A6B3792FCC439300D49DDC /* LiveVideoTranslate-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "LiveVideoTranslate-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -226,6 +228,7 @@
 		068E599C2FD38C9700287B34 /* DeepL */ = {
 			isa = PBXGroup;
 			children = (
+				06A29B1E2FD595D200CEC7F0 /* TranslationService.swift */,
 				06A29B1C2FD5928200CEC7F0 /* TranslationModels.swift */,
 			);
 			path = DeepL;
@@ -648,6 +651,7 @@
 				06A6B4692FCC4F8D00D49DDC /* VideoPage.swift in Sources */,
 				06A6B4252FCC451300D49DDC /* View+Theme.swift in Sources */,
 				06A6B45F2FCC4E5000D49DDC /* BlurView.swift in Sources */,
+				06A29B1F2FD595E200CEC7F0 /* TranslationService.swift in Sources */,
 				06C1EB2A2FCC67EA00057C92 /* SearchVideosScreen.swift in Sources */,
 				06A6B44F2FCC4CC300D49DDC /* MonoEyebrow.swift in Sources */,
 				06A6B4532FCC4CE900D49DDC /* PulsingDot.swift in Sources */,
