@@ -16,6 +16,7 @@ struct VideoPage: View {
     @State private var selectedCategory = ""
     // True between tapping "Start translating" and the extension reporting it's live.
     @State private var pendingStart = false
+    @State private var isVideoFullscreen = false
 
     private var video: YouTubeVideo? { appState.selectedVideo }
     private var translating: Bool { vm.isBroadcastTranscribing }
@@ -33,8 +34,10 @@ struct VideoPage: View {
 
                 Group {
                     if let video {
-                        YouTubePlayerContainer(videoID: video.id)
-                            .id(video.id)
+                        YouTubePlayerContainer(videoID: video.id) { fullscreen in
+                            isVideoFullscreen = fullscreen
+                        }
+                        .id(video.id)
                     } else {
                         VideoEmptyState { appState.presentingSearch = true }
                     }
@@ -78,6 +81,7 @@ struct VideoPage: View {
         }
         .onChange(of: appState.sourceLanguage) { vm.setSourceLanguage($0.whisperCode) }
         .onChange(of: appState.targetLanguage) { vm.setTargetLanguage($0.deepLTargetCode) }
+        .fullscreenCaptions(isActive: isVideoFullscreen && translating, vm: vm)
     }
 
     // MARK: Header

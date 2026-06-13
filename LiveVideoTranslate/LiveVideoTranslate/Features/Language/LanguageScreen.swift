@@ -227,8 +227,6 @@ struct LanguageScreen: View {
         }
     }
 
-    // MARK: Logic (mirrors the design: avoid same language on both sides)
-
     private func pick(_ lang: Language) {
         if field == .source {
             if lang.code == tgt.code { tgt = src }   // swap to avoid duplicate

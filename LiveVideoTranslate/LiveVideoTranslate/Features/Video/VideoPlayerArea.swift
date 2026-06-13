@@ -7,6 +7,7 @@
 
 import SwiftUI
 import YouTubePlayerKit
+import Combine
 
 struct VideoEmptyState: View {
     var onSearch: () -> Void
@@ -46,14 +47,20 @@ struct VideoEmptyState: View {
 
 struct YouTubePlayerContainer: View {
     @StateObject private var player: YouTubePlayer
+    private let onFullscreenChange: (Bool) -> Void
 
-    init(videoID: String) {
+    init(videoID: String, onFullscreenChange: @escaping (Bool) -> Void = { _ in }) {
         _player = StateObject(wrappedValue: YouTubePlayer(source: .video(id: videoID)))
+        self.onFullscreenChange = onFullscreenChange
     }
 
     var body: some View {
         YouTubePlayerView(player)
             .aspectRatio(16.0 / 9.0, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg, style: .continuous))
+            .onReceive(player.fullscreenStatePublisher.receive(on: DispatchQueue.main)) { state in
+                onFullscreenChange(state.isFullscreen)
+            }
     }
 }
+
