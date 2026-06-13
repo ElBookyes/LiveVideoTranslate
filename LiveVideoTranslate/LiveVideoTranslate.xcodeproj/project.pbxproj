@@ -35,7 +35,6 @@
 		06A6B4282FCC45B900D49DDC /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4272FCC45B900D49DDC /* AppState.swift */; };
 		06A6B42C2FCC473F00D49DDC /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B42B2FCC473F00D49DDC /* Language.swift */; };
 		06A6B4312FCC478800D49DDC /* YouTubeVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4302FCC478800D49DDC /* YouTubeVideo.swift */; };
-		06A6B43A2FCC48B100D49DDC /* AppSecrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4392FCC48B100D49DDC /* AppSecrets.swift */; };
 		06A6B4402FCC494600D49DDC /* YouTubeSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B43F2FCC494600D49DDC /* YouTubeSearchService.swift */; };
 		06A6B4452FCC4BD800D49DDC /* BroadcastPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4442FCC4BD800D49DDC /* BroadcastPicker.swift */; };
 		06A6B4492FCC4C3C00D49DDC /* CaptionBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A6B4482FCC4C3C00D49DDC /* CaptionBox.swift */; };
@@ -144,7 +143,6 @@
 		06A6B4272FCC45B900D49DDC /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		06A6B42B2FCC473F00D49DDC /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
 		06A6B4302FCC478800D49DDC /* YouTubeVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeVideo.swift; sourceTree = "<group>"; };
-		06A6B4392FCC48B100D49DDC /* AppSecrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSecrets.swift; sourceTree = "<group>"; };
 		06A6B43F2FCC494600D49DDC /* YouTubeSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeSearchService.swift; sourceTree = "<group>"; };
 		06A6B4442FCC4BD800D49DDC /* BroadcastPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastPicker.swift; sourceTree = "<group>"; };
 		06A6B4482FCC4C3C00D49DDC /* CaptionBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionBox.swift; sourceTree = "<group>"; };
@@ -386,7 +384,6 @@
 			isa = PBXGroup;
 			children = (
 				06A6B4302FCC478800D49DDC /* YouTubeVideo.swift */,
-				06A6B4392FCC48B100D49DDC /* AppSecrets.swift */,
 				06A6B43F2FCC494600D49DDC /* YouTubeSearchService.swift */,
 			);
 			path = YouTube;
@@ -633,7 +630,6 @@
 				06A6B42C2FCC473F00D49DDC /* Language.swift in Sources */,
 				06A6B4802FCC53E700D49DDC /* RecentSearchesStore.swift in Sources */,
 				06C1EBA82FCC6BBF00057C92 /* LanguageScreen.swift in Sources */,
-				06A6B43A2FCC48B100D49DDC /* AppSecrets.swift in Sources */,
 				06A6B3872FCC439300D49DDC /* SharedData.swift in Sources */,
 				06A6B4552FCC4D0200D49DDC /* ResultRow.swift in Sources */,
 				06A6B47C2FCC535E00D49DDC /* SearchVideosViewModel.swift in Sources */,

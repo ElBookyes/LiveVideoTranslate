@@ -37,7 +37,7 @@ struct TranslationService {
         var request = URLRequest(url: baseURL.appendingPathComponent("translate"))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue(AppSecrets.apiSecret, forHTTPHeaderField: "X-API-Key")
+        request.setValue(APIConstants.apiSecret, forHTTPHeaderField: "X-API-Key")
         request.httpBody = try encoder.encode(
             TranslateRequest(text: text, targetLang: targetLang, sourceLang: sourceLang)
         )

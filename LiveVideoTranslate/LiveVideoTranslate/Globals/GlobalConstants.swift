@@ -7,8 +7,16 @@
 
 import Foundation
 
-enum GlobalConstants {
+enum ProcessConstants {
     static let appGroupId = "group.LVT.LiveVideoTranslate.sharedAudio"
     static let audioExtensionId = "LVT.LiveVideoTranslate.audioFlow"
+}
+
+enum APIConstants {
     static let baseURL = "https://python-translate-production.up.railway.app"
+    static var apiSecret: String {
+        let key = (Bundle.main.object(forInfoDictionaryKey: "API_SECRET") as? String)
+            ?? ""
+        return key.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 }

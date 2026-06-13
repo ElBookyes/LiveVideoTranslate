@@ -19,7 +19,7 @@ extension Notification.Name {
 final class BroadcastController: ObservableObject {
     let picker: RPSystemBroadcastPickerView = {
         let p = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 60, height: 60))
-        p.preferredExtension = GlobalConstants.audioExtensionId
+        p.preferredExtension = ProcessConstants.audioExtensionId
         p.showsMicrophoneButton = false
         return p
     }()

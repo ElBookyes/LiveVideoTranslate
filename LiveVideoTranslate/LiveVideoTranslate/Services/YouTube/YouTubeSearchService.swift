@@ -26,7 +26,7 @@ enum YouTubeError: LocalizedError {
 }
 
 struct YouTubeSearchService {
-    private let baseURL = URL(string: GlobalConstants.baseURL)!
+    private let baseURL = URL(string: APIConstants.baseURL)!
     private let session: URLSession
 
     init(session: URLSession = .shared) {
@@ -44,7 +44,7 @@ struct YouTubeSearchService {
         ]
 
         var request = URLRequest(url: comps.url!)
-        request.setValue(AppSecrets.apiSecret, forHTTPHeaderField: "X-API-Key")
+        request.setValue(APIConstants.apiSecret, forHTTPHeaderField: "X-API-Key")
 
         let data: Data
         let response: URLResponse
