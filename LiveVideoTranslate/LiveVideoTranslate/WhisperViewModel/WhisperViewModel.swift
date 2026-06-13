@@ -278,4 +278,13 @@ class WhisperViewModel: ObservableObject {
             print("[Broadcast] Accumulating audio… \(broadcastSamplesAccumulated)/\(kMinSamplesBeforeTranscribe) samples")
         }
     }
+    
+    func showUsage() async {
+        do {
+            let data = try await translationService.usage()
+            print("CURRENT USAGE: \(data.characterCount)/\(data.characterLimit)")
+        } catch {
+            print("ERROR: FAILED TO FETCH USAGE")
+        }
+    }
 }

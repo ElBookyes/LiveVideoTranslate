@@ -40,5 +40,8 @@ struct HomeView: View {
                 .environmentObject(appState)
                 .preferredColorScheme(.dark)
         }
+//        .task {
+//            await vm.showUsage()
+//        }
     }
 }
