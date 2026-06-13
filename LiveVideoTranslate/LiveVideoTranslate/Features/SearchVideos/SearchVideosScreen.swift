@@ -7,24 +7,10 @@
 
 import SwiftUI
 
-private struct SearchFilter: Identifiable {
-    let id: String
-    let label: String
-    let options: [String]
-
-    static let all: [SearchFilter] = [
-        .init(id: "language", label: "Language", options: ["Any", "English", "Bulgarian", "Spanish", "German"]),
-        .init(id: "length",   label: "Length",   options: ["Any", "Under 4 min", "4–20 min", "Over 20 min"]),
-        .init(id: "source",   label: "Source",   options: ["YouTube", "TikTok", "Vimeo", "My uploads"]),
-    ]
-}
-
 struct SearchVideosScreen: View {
     @EnvironmentObject private var appState: AppState
     @StateObject private var vm = SearchVideosViewModel()
     @FocusState private var focused: Bool
-
-    @State private var filterIndices: [String: Int] = [:]
 
     var body: some View {
         VStack(spacing: 0) {
@@ -38,7 +24,7 @@ struct SearchVideosScreen: View {
         }
     }
 
-    // MARK: Header (search field + filters)
+    // MARK: Header (search field)
 
     private var header: some View {
         VStack(spacing: 0) {
@@ -77,50 +63,8 @@ struct SearchVideosScreen: View {
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-
-            // filter buttons
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: 17))
-                        .foregroundColor(Theme.faint)
-                    ForEach(SearchFilter.all) { filter in
-                        filterChip(filter)
-                    }
-                }
-                .padding(.horizontal, 16)
-            }
-            .padding(.top, 13)
             .padding(.bottom, 12)
         }
-    }
-
-    private func filterChip(_ filter: SearchFilter) -> some View {
-        let idx = filterIndices[filter.id] ?? 0
-        let value = filter.options[idx]
-        let isDefault = idx == 0
-        return Button {
-            filterIndices[filter.id] = (idx + 1) % filter.options.count
-        } label: {
-            HStack(spacing: 6) {
-                Text(filter.label)
-                    .foregroundColor(isDefault ? Theme.faint : Theme.accent)
-                if !isDefault {
-                    Text(value).foregroundColor(Theme.text)
-                }
-                Image(systemName: "chevron.down")
-                    .font(.system(size: 10, weight: .semibold))
-                    .opacity(0.6)
-            }
-            .font(Theme.sans(13, .semibold))
-            .foregroundColor(isDefault ? Theme.sub : Theme.text)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(isDefault ? Theme.card : Theme.accentSoft)
-            .clipShape(Capsule())
-            .overlay(Capsule().strokeBorder(isDefault ? Theme.cardBorder : Theme.accent, lineWidth: 1))
-        }
-        .buttonStyle(.plain)
     }
 
     // MARK: Body
