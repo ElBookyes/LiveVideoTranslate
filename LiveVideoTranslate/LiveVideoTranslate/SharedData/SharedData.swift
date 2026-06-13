@@ -8,7 +8,7 @@
 import Foundation
 
 class SharedData {
-    static let defaultsGroup: UserDefaults? = UserDefaults(suiteName: Constants.appGroupId)
+    static let defaultsGroup: UserDefaults? = UserDefaults(suiteName: ProcessConstants.appGroupId)
     
     enum Keys: String {
         case areProcessesCommunicating = "areProcessesCommunicating"
@@ -59,7 +59,7 @@ class SharedData {
     
     static var sharedAudioFileURL: URL? {
         guard let container = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: Constants.appGroupId
+            forSecurityApplicationGroupIdentifier: ProcessConstants.appGroupId
         ) else { return nil }
         return container.appendingPathComponent("broadcast_audio.pcm")
     }

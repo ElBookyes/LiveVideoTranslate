@@ -13,6 +13,7 @@ typedef void(^StatusCallback)(BOOL isCapturing);
 @interface WhisperImplement : NSObject
 
 @property (nonatomic, assign) BOOL isRealtime;
+@property (nonatomic, copy) NSString * _Nonnull languageCode;
 @property (nonatomic, copy) TranscriptionCallback onTranscription;
 @property (nonatomic, copy) StatusCallback onStatusChange;
 
