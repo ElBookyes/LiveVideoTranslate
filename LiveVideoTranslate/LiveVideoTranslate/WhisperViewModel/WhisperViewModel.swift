@@ -227,6 +227,11 @@ class WhisperViewModel: ObservableObject {
         translateScheduled = false
         bridge.isRealtime = false
         isRealtime = false
+
+        CFNotificationCenterPostNotification(
+            CFNotificationCenterGetDarwinNotifyCenter(),
+            CFNotificationName("LVT.broadcast.stopRequest" as CFString),
+            nil, nil, true)
     }
 
     private func pollBroadcastAudio() {

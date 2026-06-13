@@ -28,8 +28,6 @@ final class BroadcastController: ObservableObject {
         let center = CFNotificationCenterGetDarwinNotifyCenter()
         let observer = Unmanaged.passUnretained(self).toOpaque()
 
-        // The Darwin callback is a C function pointer (cannot capture self), so it just
-        // re-posts a local notification. Names MUST match those posted in SampleHandler.
         CFNotificationCenterAddObserver(center, observer,
             { _, _, _, _, _ in
                 NotificationCenter.default.post(name: .broadcastDidStart, object: nil)
@@ -61,7 +59,6 @@ final class BroadcastController: ObservableObject {
     }
 }
 
-// Renders the (effectively invisible) picker so it lives in the view hierarchy.
 struct BroadcastPickerHost: UIViewRepresentable {
     let controller: BroadcastController
     func makeUIView(context: Context) -> RPSystemBroadcastPickerView { controller.picker }

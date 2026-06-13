@@ -29,12 +29,38 @@ class SampleHandler: RPBroadcastSampleHandler {
         SharedData.broadcastAudioWriteOffset = 0
         SharedData.isBroadcastActive = true
 
+        observeStopRequest()
+
         // Push a cross-process signal so the app starts its poll loop only
         // after the broadcast has already started.
         CFNotificationCenterPostNotification(
             CFNotificationCenterGetDarwinNotifyCenter(),
             CFNotificationName("LVT.broadcast.started" as CFString),
             nil, nil, true)
+    }
+
+    private func observeStopRequest() {
+        let observer = Unmanaged.passUnretained(self).toOpaque()
+        CFNotificationCenterAddObserver(
+            CFNotificationCenterGetDarwinNotifyCenter(),
+            observer,
+            { _, observer, _, _, _ in
+                guard let observer else { return }
+                let handler = Unmanaged<SampleHandler>.fromOpaque(observer).takeUnretainedValue()
+                handler.stopRequestedByApp()
+            },
+            "LVT.broadcast.stopRequest" as CFString,
+            nil,
+            .deliverImmediately)
+    }
+
+    private func stopRequestedByApp() {
+        NSLog("[audioFlow] Stop requested by app — finishing broadcast")
+        let error = NSError(
+            domain: "LiveVideoTranslate",
+            code: 0,
+            userInfo: [NSLocalizedDescriptionKey: "Translation stopped"])
+        finishBroadcastWithError(error)
     }
     
     override func broadcastPaused() {
@@ -50,6 +76,10 @@ class SampleHandler: RPBroadcastSampleHandler {
         SharedData.isBroadcastActive = false
         fileHandle?.closeFile()
         fileHandle = nil
+
+        CFNotificationCenterRemoveEveryObserver(
+            CFNotificationCenterGetDarwinNotifyCenter(),
+            Unmanaged.passUnretained(self).toOpaque())
 
         CFNotificationCenterPostNotification(
             CFNotificationCenterGetDarwinNotifyCenter(),
