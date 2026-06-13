@@ -26,7 +26,7 @@ enum YouTubeError: LocalizedError {
 }
 
 struct YouTubeSearchService {
-    private let baseURL = URL(string: Constants.baseURL)!
+    private let baseURL = URL(string: GlobalConstants.baseURL)!
     private let session: URLSession
 
     init(session: URLSession = .shared) {

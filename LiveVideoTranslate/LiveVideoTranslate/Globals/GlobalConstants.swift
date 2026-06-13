@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum Constants {
+enum GlobalConstants {
     static let appGroupId = "group.LVT.LiveVideoTranslate.sharedAudio"
     static let audioExtensionId = "LVT.LiveVideoTranslate.audioFlow"
     static let baseURL = "https://python-translate-production.up.railway.app"
