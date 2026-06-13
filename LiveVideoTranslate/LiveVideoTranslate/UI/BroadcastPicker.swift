@@ -10,11 +10,6 @@ import SwiftUI
 import Combine
 import ReplayKit
 
-extension Notification.Name {
-    static let broadcastDidStart = Notification.Name("LVT.broadcast.didStart.local")
-    static let broadcastDidFinish = Notification.Name("LVT.broadcast.didFinish.local")
-}
-
 @MainActor
 final class BroadcastController: ObservableObject {
     let picker: RPSystemBroadcastPickerView = {

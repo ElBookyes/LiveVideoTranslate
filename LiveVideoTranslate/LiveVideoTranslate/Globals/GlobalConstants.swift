@@ -20,3 +20,8 @@ enum APIConstants {
         return key.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
+
+extension Notification.Name {
+    static let broadcastDidStart = Notification.Name("LVT.broadcast.didStart.local")
+    static let broadcastDidFinish = Notification.Name("LVT.broadcast.didFinish.local")
+}
