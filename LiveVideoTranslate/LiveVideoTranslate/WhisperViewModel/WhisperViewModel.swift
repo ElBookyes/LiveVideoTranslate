@@ -43,6 +43,8 @@ class WhisperViewModel: ObservableObject {
     private var deepLTarget = "BG"
     private let translationInterval: UInt64 = 500_000_000   // 0.5s throttle between passes
 
+    private let translationEnabled = true
+
     init() {
         bridge = WhisperImplement()
         bridge.onTranscription = { [weak self] result in
@@ -125,7 +127,7 @@ class WhisperViewModel: ObservableObject {
     }
 
     private func applyTranslations() {
-        let passthrough = sourceEqualsTarget
+        let passthrough = !translationEnabled || sourceEqualsTarget
         lines = lines.map { line in
             var l = line
             l.translation = passthrough ? line.source
@@ -141,6 +143,7 @@ class WhisperViewModel: ObservableObject {
     }
 
     private func scheduleTranslation() {
+        guard translationEnabled else { return }
         guard !translateScheduled else { return }
         translateScheduled = true
         translateTask = Task { [weak self] in
